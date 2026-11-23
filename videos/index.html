@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f2e9">
+<meta name="description" content="MTMworkの動画制作ポートフォリオ。商品紹介・飲食店PR・建築PR・モーションショートの制作作品をご紹介します。">
+<title>動画制作｜MTMwork Portfolio</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho+B1:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2e9;--paper:#fbf9f4;--ink:#23201a;--muted:#6a6458;--blue:#2c4a66;--rule:#d8d1c0;--serif:"Shippori Mincho B1","Yu Mincho",serif;--sans:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:var(--sans);font-size:15px;line-height:1.85;letter-spacing:.025em;-webkit-font-smoothing:antialiased}
+button,a{font:inherit}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.shell{max-width:1160px;margin:auto;padding:0 40px}
+.masthead{border-bottom:1px solid var(--rule)}
+.masthead .shell{min-height:88px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.05em;text-decoration:none}
+.brand small{font:500 10px var(--sans);letter-spacing:.17em;display:block;color:var(--muted);margin-top:0}
+.back{font-size:12px;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:5px;white-space:nowrap}
+.back:hover,.text-link:hover{color:var(--blue);border-color:var(--blue)}
+.hero{padding:94px 0 92px;display:grid;grid-template-columns:1fr 280px;gap:64px;align-items:end;border-bottom:1px solid var(--rule)}
+.kicker{display:flex;gap:14px;align-items:center;font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--blue)}
+.kicker:before{content:"";width:30px;border-top:2px solid var(--blue)}
+.hero h1{font:500 clamp(38px,5.5vw,72px)/1.43 var(--serif);letter-spacing:.04em;margin:23px 0 25px}
+.hero h1 span{color:var(--blue)}
+.hero .intro{margin:0;max-width:36em;line-height:2.2;font-size:15px}
+.hero-aside{border-top:1px solid var(--rule);padding-top:23px;align-self:end}
+.hero-aside .num{font:500 72px/1 var(--serif);letter-spacing:-.04em}
+.hero-aside .num span{font:400 14px var(--sans);vertical-align:middle;color:var(--muted);margin-left:7px;letter-spacing:.12em}
+.hero-aside p{font-size:12px;color:var(--muted);line-height:1.9;margin:18px 0 0}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;padding:0 0 22px;margin:0 0 38px;border-bottom:1px solid var(--rule)}
+.section-heading h2{font:600 clamp(28px,3.4vw,40px)/1.4 var(--serif);margin:5px 0 0}
+.section-heading p{font-size:12px;color:var(--muted);margin:0;max-width:27em}
+.works{padding:90px 0 88px}
+.feature{display:grid;grid-template-columns:1.3fr 1fr;background:var(--paper);border:1px solid var(--rule);margin-bottom:27px}
+.feature .photo{min-height:340px}
+.photo{position:relative;border:0;padding:0;display:block;width:100%;background:#242725;color:#fff;overflow:hidden;text-align:left;cursor:pointer}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.photo:hover img{transform:scale(1.035)}
+.photo:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 42%)}
+.play-circle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border:1px solid rgba(255,255,255,.9);background:rgba(25,30,31,.4);border-radius:50%;display:grid;place-items:center;z-index:1;backdrop-filter:blur(4px);transition:background .2s ease}
+.play-circle:before{content:"";display:block;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:14px solid white;margin-left:5px}
+.photo:hover .play-circle{background:rgba(44,74,102,.9)}
+.photo-label{position:absolute;bottom:17px;left:22px;z-index:1;color:#fff;font-size:11px;letter-spacing:.14em}
+.feature-copy{padding:42px 41px;display:flex;flex-direction:column;justify-content:space-between;gap:25px}
+.number{font:500 12px var(--sans);color:var(--blue);letter-spacing:.16em}
+.eyebrow{font-size:12px;color:var(--muted);margin:10px 0 4px}
+.feature h3,.item h3{font:600 27px/1.55 var(--serif);margin:0 0 18px}
+.feature-copy p.desc,.item p.desc{color:var(--muted);font-size:13px;line-height:1.95;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+.chip{font-size:11px;border:1px solid var(--rule);color:var(--muted);padding:3px 10px}
+.text-link{align-self:start;text-decoration:none;border-bottom:1px solid var(--ink);padding:0 0 5px;font-size:13px;font-weight:600;cursor:pointer;background:none;color:var(--ink);border-radius:0;border-left:none;border-top:none;border-right:none}
+.text-link:after{content:" ↗";font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:27px}
+.item{min-width:0;border:1px solid var(--rule);background:var(--paper)}
+.item .photo{aspect-ratio:16/10}
+.item.ttp .photo{background:#20242d}
+.item.ttp .photo img{object-fit:contain}
+.item-copy{padding:24px 24px 27px}
+.item h3{font-size:20px;margin:6px 0 12px}
+.item p.desc{min-height:5.8em}
+.item .chips{margin:16px 0 19px}
+.work-note{margin-top:25px;color:var(--muted);font-size:11px}
+.offer{background:#eae7de;padding:74px 0 80px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.offer-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:64px}
+.offer h2{font:600 36px/1.55 var(--serif);margin:15px 0}
+.offer p{font-size:14px;margin:0;color:var(--muted)}
+.offer-list{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #c9c3b8;align-content:start}
+.offer-list div{border-bottom:1px solid #c9c3b8;padding:19px 8px 21px 0;font-size:13px}
+.offer-list strong{display:block;font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:7px}
+.offer-list span{color:var(--muted);font-size:12px;line-height:1.8}
+.bottom{padding:72px 0 85px}
+.bottom-inner{border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:34px}
+.bottom h2{font:600 25px/1.6 var(--serif);margin:0 0 9px}
+.bottom p{font-size:12px;margin:0;color:var(--muted);line-height:2}
+.return{background:var(--blue);color:white;text-decoration:none;white-space:nowrap;padding:13px 22px;font-size:12px;font-weight:600}
+.return:hover{background:#1f384f}
+footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--rule);padding:22px 0 28px;color:var(--muted);font-size:11px}
+dialog{border:0;max-width:900px;width:min(94vw,900px);padding:0;background:#181a1b;color:white;box-shadow:0 25px 85px #0006}
+dialog::backdrop{background:rgba(14,18,23,.84)}
+.player-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:15px}
+.player-top strong{font-size:13px}
+.player-close{cursor:pointer;background:transparent;border:1px solid #6b7177;color:white;font-size:12px;padding:6px 13px}
+#player-media{position:relative;aspect-ratio:16/9;background:#080808}
+#player-media iframe,#player-media video{width:100%;height:100%;border:0;display:block;object-fit:contain}
+.player-foot{padding:13px 20px;color:#c5cbd0;font-size:12px}
+.player-foot a{color:white;text-decoration:underline}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:40px}.hero-aside{display:none}.feature{grid-template-columns:1fr}.feature .photo{aspect-ratio:16/9;min-height:0}.cards{grid-template-columns:1fr 1fr}.offer-grid{grid-template-columns:1fr;gap:30px}}
+@media(max-width:600px){.shell{padding:0 21px}.masthead .shell{min-height:72px}.brand{font-size:21px}.hero{padding:65px 0 60px}.hero h1{font-size:36px;margin:20px 0}.hero .intro{font-size:14px}.works{padding:58px 0}.section-heading{align-items:start;margin-bottom:26px;flex-direction:column;gap:10px}.feature-copy{padding:27px 22px}.feature h3{font-size:23px}.feature .photo{aspect-ratio:16/10}.cards{grid-template-columns:1fr;gap:17px}.item .photo{aspect-ratio:16/10}.item p.desc{min-height:0}.item-copy{padding:22px}.offer{padding:52px 0}.offer h2{font-size:29px}.offer-list{grid-template-columns:1fr 1fr}.offer-list strong{font-size:17px}.bottom{padding:45px 0}.bottom-inner{flex-direction:column;align-items:start}.return{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.photo img{transition:none}.photo:hover img{transform:none}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="shell"><a class="brand" href="../">MTMwork<small>CREATIVE PORTFOLIO</small></a><a class="back" href="../">← 総合ポートフォリオへ戻る</a></div></header>
+<main>
+<div class="shell">
+<section class="hero" aria-labelledby="page-title">
+<div><div class="kicker">VIDEO PORTFOLIO</div>
+<h1 id="page-title">商品の魅力を、<br><span>映像で伝える。</span></h1>
+<p class="intro">商品紹介、店舗PR、建築・空間の紹介、ショート動画。<br>企画・台本から映像制作・編集まで。撮影を伴わない動画制作にも対応しています。</p></div>
+<div class="hero-aside"><div class="num">04 <span>WORKS</span></div><p>完成した動画を、そのままご覧いただけます。<br>再生ボタンから各作品を確認できます。</p></div>
+</section>
+<section class="works" id="works" aria-labelledby="works-title">
+<div class="section-heading"><div><div class="kicker">SELECTED WORKS</div><h2 id="works-title">制作作品</h2></div><p>広告からショート動画まで、用途の異なる4作品を掲載しています。</p></div>
+<article class="feature">
+<button class="photo" type="button" data-title="MORNING TABLE｜商品紹介" data-video="1AgjDpybfuFlJWWXza4Pqwwhp6HSAAJz1" aria-label="MORNING TABLEの商品紹介動画を再生">
+<img src="https://drive.google.com/thumbnail?id=1QPmyJKklKCtVIeZZDbHDGz6z7uISpjZB&amp;sz=w1600" alt="MORNING TABLEの商品紹介動画のカバー" loading="eager">
+<span class="play-circle" aria-hidden="true"></span><span class="photo-label">FOOD / PRODUCT PROMOTION</span></button>
+<div class="feature-copy"><div><div class="number">01 / FEATURED WORK</div><p class="eyebrow">商品紹介・カフェメニューPR</p>
+<h3>MORNING TABLE</h3><p class="desc">メニューをただ並べるのではなく、一品ずつ魅力が伝わるように動きと見せ場を設計。商品写真の構成から映像の動き、最後のブランド表現まで一体で制作したサンプルです。</p>
+<div class="chips"><span class="chip">商品紹介</span><span class="chip">モーション</span><span class="chip">ブランド演出</span></div></div>
+<button class="text-link" type="button" data-title="MORNING TABLE｜商品紹介" data-video="1AgjDpybfuFlJWWXza4Pqwwhp6HSAAJz1">完成動画を見る</button></div>
+</article>
+<div class="cards">
+<article class="item">
+<button class="photo" type="button" data-title="ハムタマゴ｜飲食店PR" data-video="1eLB-60YwpolKj1p0GzMQXk4qFlhcHdCB" aria-label="ハムタマゴの店舗PR動画を再生">
+<img src="https://drive.google.com/thumbnail?id=17MtFC1XvQ1aQSmpNQCSKP3u5-Q0T_K7l&amp;sz=w1200" alt="ハムタマゴ動画のカバー" loading="lazy"><span class="play-circle" aria-hidden="true"></span><span class="photo-label">FOOD / STORE PROMOTION</span></button>
+<div class="item-copy"><div class="number">02 / FOOD</div><h3>ハムタマゴ｜飲食店PR</h3><p class="desc">調理シーンと商品のおいしさをテンポよく見せる、飲食店向けショート動画。</p><div class="chips"><span class="chip">調理表現</span><span class="chip">字幕・編集</span></div>
+<button class="text-link" type="button" data-title="ハムタマゴ｜飲食店PR" data-video="1eLB-60YwpolKj1p0GzMQXk4qFlhcHdCB">動画を見る</button></div></article>
+<article class="item">
+<button class="photo" type="button" data-title="TOKYO STATION｜建築PR" data-video="10SzvLXPktcf_oPyJLplWCykx8mFtLWHR" aria-label="東京駅の建築PR動画を再生">
+<img src="https://drive.google.com/thumbnail?id=1kLPUPr2rEMXdrKoIy3vumf34hDXkLnW6&amp;sz=w1200" alt="東京駅建築PR動画のカバー" loading="lazy"><span class="play-circle" aria-hidden="true"></span><span class="photo-label">ARCHITECTURE / CITY</span></button>
+<div class="item-copy"><div class="number">03 / ARCHITECTURE</div><h3>TOKYO STATION｜建築PR</h3><p class="desc">建築の表情や空間の魅力を、画面構成と映像のリズムで伝えるプロモーション映像。</p><div class="chips"><span class="chip">建築・空間</span><span class="chip">PR映像</span></div>
+<button class="text-link" type="button" data-title="TOKYO STATION｜建築PR" data-video="10SzvLXPktcf_oPyJLplWCykx8mFtLWHR">動画を見る</button></div></article>
+<article class="item ttp">
+<button class="photo" type="button" data-title="卒業証書｜モーションショート" data-native="../assets/application/graduation.mp4" data-poster="../assets/application/graduation.jpg" aria-label="卒業証書のモーションショートを再生">
+<img src="../assets/application/graduation.jpg" alt="卒業証書のショート動画カバー" loading="lazy"><span class="play-circle" aria-hidden="true"></span><span class="photo-label">SHORT FORM / MOTION</span></button>
+<div class="item-copy"><div class="number">04 / SHORT FORM</div><h3>卒業証書｜モーションショート</h3><p class="desc">参考映像の演出構造を分析し、字幕・画像・効果音の動きをコードで組み立てた6.87秒の自主制作。</p><div class="chips"><span class="chip">TTP研究</span><span class="chip">コード編集</span></div>
+<button class="text-link" type="button" data-title="卒業証書｜モーションショート" data-native="../assets/application/graduation.mp4" data-poster="../assets/application/graduation.jpg">動画を見る</button></div></article>
+</div>
+<p class="work-note">※ 掲載作品は自主制作のサンプルです。架空ブランド・演出サンプルを含みます。</p>
+</section>
+</div>
+<section class="offer" aria-labelledby="offer-title"><div class="shell offer-grid">
+<div><div class="kicker">WHAT I CREATE</div><h2 id="offer-title">伝えたいことに合わせて、<br>つくります。</h2><p>動画制作の目的に応じて、構成から完成まで対応します。</p></div>
+<div class="offer-list"><div><strong>企画・台本</strong><span>見せる順番、冒頭の引き、伝える言葉を整理</span></div><div><strong>商品・店舗PR</strong><span>商品の見せ場、質感、映像の緩急を設計</span></div><div><strong>AI素材・モーション</strong><span>静止画や生成素材を組み合わせた表現</span></div><div><strong>ショート動画編集</strong><span>カット、字幕、効果音、テンポを調整</span></div></div>
+</div></section>
+<div class="shell">
+<section class="bottom" aria-labelledby="contact-title"><div class="bottom-inner"><div><h2 id="contact-title">動画制作のご相談について</h2><p>制作内容・納期・ご予算に合わせてご相談を承ります。<br>お問い合わせは、ご利用中のサービスのメッセージ機能からお願いします。</p></div><a class="return" href="../">MTMworkの総合ページを見る →</a></div></section>
+<footer><span>© MTMwork</span><span>VIDEO PORTFOLIO / 2026</span></footer>
+</div>
+</main>
+<dialog id="video-player" aria-label="作品動画を再生">
+<div class="player-top"><strong id="player-title">動画を再生</strong><button class="player-close" type="button" id="player-close" aria-label="動画を閉じる">閉じる ×</button></div>
+<div id="player-media"></div>
+<div class="player-foot">再生できない場合は <a id="player-direct" href="#" target="_blank" rel="noopener noreferrer">動画ファイルを開く</a></div>
+</dialog>
+<script>
+(function(){
+  var dialog=document.getElementById('video-player');
+  var mount=document.getElementById('player-media');
+  var title=document.getElementById('player-title');
+  var direct=document.getElementById('player-direct');
+  function close(){if(dialog.open)dialog.close();}
+  function clear(){mount.replaceChildren();}
+  function openVideo(btn){
+    var drive=btn.getAttribute('data-video');
+    var nativeSrc=btn.getAttribute('data-native');
+    title.textContent=btn.getAttribute('data-title')||'作品動画';
+    clear();
+    if(drive){
+      var iframe=document.createElement('iframe');
+      iframe.src='https://drive.google.com/file/d/'+encodeURIComponent(drive)+'/preview';
+      iframe.setAttribute('allow','autoplay; fullscreen; picture-in-picture');
+      iframe.setAttribute('allowfullscreen','');
+      iframe.title=title.textContent;
+      mount.appendChild(iframe);
+      direct.href='https://drive.google.com/file/d/'+encodeURIComponent(drive)+'/view';
+    }else if(nativeSrc){
+      var video=document.createElement('video');
+      video.src=nativeSrc;video.poster=btn.getAttribute('data-poster')||'';
+      video.controls=true;video.autoplay=true;video.playsInline=true;
+      mount.appendChild(video);
+      direct.href=nativeSrc;
+    }else{return;}
+    if(typeof dialog.showModal==='function'){dialog.showModal();}
+    else{window.open(direct.href,'_blank','noopener');clear();}
+  }
+  document.querySelectorAll('[data-video],[data-native]').forEach(function(btn){
+    btn.addEventListener('click',function(){openVideo(btn);});
+  });
+  document.getElementById('player-close').addEventListener('click',close);
+  dialog.addEventListener('click',function(e){if(e.target===dialog)close();});
+  dialog.addEventListener('close',clear);
+})();
+</script>
+</body></html>
