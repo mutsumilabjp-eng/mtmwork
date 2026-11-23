@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="MTMworkのポートフォリオ。ショート動画、YouTube長尺台本、Webサイト・LP制作の作品例と対応範囲をご紹介します。" />
+    <meta name="description" content="MTMworkのポートフォリオ。YouTubeの企画・プロット、ショート動画、SNS画像、Webサイト・LP制作の作品例と対応範囲をご紹介します。" />
     <link rel="icon" href="data:," />
     <title>MTMwork｜ポートフォリオ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -835,22 +835,7 @@
       .long-script-effect { font-size: 13px; line-height: 1.7; color: var(--c-text-sub); margin: 18px 0 0 !important; padding-left: 12px; border-left: 2px solid var(--c-rule); }
       .long-script-effect strong { color: var(--c-accent); margin-right: 5px; }
 
-    
-/* 作品一覧 */
-.portfolio-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.portfolio-tile{display:flex;flex-direction:column;text-decoration:none;color:var(--c-text);background:var(--c-surface);border:1px solid var(--c-rule);padding-bottom:19px;min-width:0}
-.portfolio-tile:hover{border-color:var(--c-accent)}.tile-media{height:205px;background:#282b2c;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.tile-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-.tile-no-image{font-family:var(--f-head);color:#eee;font-size:20px;background:#29312f;width:100%;height:100%;display:grid;place-items:center}
-.tile-meta{font-size:11px;color:var(--c-text-sub);margin:17px 16px 5px}.portfolio-tile strong{font:700 18px/1.5 var(--f-head);padding:0 16px;margin-bottom:12px}
-.portfolio-tile span:last-child{color:var(--c-accent);font-size:12px;padding:0 16px;margin-top:auto}
-.portfolio-more{margin:23px 0 0;color:var(--c-text-sub);font-size:13px}.portfolio-more a{color:var(--c-accent);font-weight:500;text-underline-offset:4px}
-.portfolio-long{display:flex;flex-direction:column;padding:28px 32px;text-decoration:none;color:var(--c-text);background:var(--c-surface);border:1px solid var(--c-rule)}.portfolio-long strong{font:700 24px/1.6 var(--f-head);margin:10px 0}
-.portfolio-long-sub{font-size:11px;color:var(--c-text-sub)}.portfolio-long span:last-child{font-size:12px;color:var(--c-accent)}
-.anchor-offset{display:block;height:0;scroll-margin-top:30px}
-@media(max-width:760px){.portfolio-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile-media{height:190px}}
-@media(max-width:520px){.portfolio-tiles{grid-template-columns:1fr}.portfolio-tile{display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto auto auto;gap:0;padding:0 0 0 0;min-height:125px}.tile-media{grid-row:1/4;height:100%;min-height:125px}.tile-meta{margin:13px 12px 3px}.portfolio-tile strong{font-size:15px;padding:0 12px;margin:0}.portfolio-tile span:last-child{padding:0 12px 12px}.portfolio-long{padding:22px}}
-</style>
+    </style>
   </head>
   <body>
     <div class="wrap">
@@ -859,37 +844,362 @@
       <header class="hero">
         <img class="avatar" src="assets/mtmwork-assets/avatar.png" alt="MTMworkのプロフィールイラスト" width="200" height="200" />
         <h1>MTMwork</h1>
-        <p class="title">ショート動画／YouTube長尺・台本／Web・LP制作</p>
+        <p class="title">YouTubeの企画・構成／ショート動画／Web・LP制作</p>
         <div class="rule-v" aria-hidden="true"></div>
-        <p class="catch">ショート動画制作・Web制作・YouTube台本</p>
-        <p class="hero-method">各作品の完成動画と制作内容を掲載しています。</p>
-        
+        <p class="catch">何を、どんな順番で伝えるか。<br />そこから考え、形にしていきます。</p>
+        <p class="hero-method">企画や構成を整え、文章・映像・デザインまで制作します。複数のAIも活用しますが、最後の判断と修正は自分で行います。</p>
+        <p class="hero-note">動画・SNSの継続制作から、サイト・LPの単発制作まで対応しています。</p>
       </header>
 
       <!-- サービス紹介 -->
-      <section aria-label="サービス紹介"><div class="skills">
-        <article class="skill"><div><span class="num">一</span><h3>ショート動画制作</h3></div><div><p>企画・台本から映像編集まで。美容、飲食、情報系などの作品を掲載しています。</p><a class="more" href="videos/#shorts">ショート動画の作品を見る →</a></div></article>
-        <article class="skill"><div><span class="num">二</span><h3>Web・LP制作</h3></div><div><p>構成、文章、デザイン、実装。</p><a class="more" href="#works-sites">LP制作の作品を見る →</a></div></article>
-        <article class="skill"><div><span class="num">三</span><h3>YouTube長尺・台本</h3></div><div><p>長尺のストーリー動画と全8章の台本を掲載しています。</p><a class="more" href="youtube/kidoku-three-months/">長尺動画・台本を見る →</a></div></article>
-      </div></section>
+      <section aria-label="サービス紹介">
+        <div class="skills">
+          <article class="skill">
+            <div>
+              <span class="num">一</span>
+              <h3>サイト・LP制作</h3>
+            </div>
+            <div>
+              <p>企画・文章・デザイン・実装・公開まで対応。読者が迷わず行動できる導線を設計します。</p>
+              <a class="more" href="#works-sites">作品例を見る →</a>
+            </div>
+          </article>
+          <article class="skill">
+            <div>
+              <span class="num">二</span>
+              <h3>YouTube企画・長尺動画</h3>
+            </div>
+            <div>
+              <p>企画・台本・映像演出から完成動画まで制作します。</p>
+              <a class="more" href="#works-plots">長尺動画作例を見る →</a>
+            </div>
+          </article>
+          <article class="skill">
+            <div>
+              <span class="num">三</span>
+              <h3>ショート動画</h3>
+            </div>
+            <div>
+              <p>台本から映像編集まで対応。冒頭の引きとテンポを重視します。</p>
+              <a class="more" href="videos/">完成動画の作品一覧を見る →</a><br />
+              <a class="more" href="#works-short-scripts">台本の作品例を見る →</a>
+            </div>
+          </article>
+          <article class="skill">
+            <div>
+              <span class="num">四</span>
+              <h3>バナー・SNS画像</h3>
+            </div>
+            <div>
+              <p>スマホでも読みやすい文字・配色・余白で制作します。</p>
+              <a class="more" href="#works-banners">作品例を見る →</a>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <!-- 作品 -->
-      <!-- 制作作品：ショート動画を優先 -->
-      <section id="video-works" aria-label="ショート動画の制作例">
-        <span id="works-shorts" class="anchor-offset"></span><span id="works-short-scripts" class="anchor-offset"></span><span id="works-ttp" class="anchor-offset"></span>
-        <div class="sec-head"><h2>ショート動画制作</h2></div>
-        <div class="portfolio-tiles"><a class="portfolio-tile" href="videos/ham-tamago/"><div class="tile-media"><img src="https://drive.google.com/thumbnail?id=17MtFC1XvQ1aQSmpNQCSKP3u5-Q0T_K7l&amp;sz=w1000" alt="ハムタマゴ｜飲食店PRの動画カバー" loading="lazy"></div><div class="tile-meta">飲食店PR・ショート</div><strong>ハムタマゴ｜飲食店PR</strong><span>動画・台本を見る →</span></a><a class="portfolio-tile" href="videos/shampoo/"><div class="tile-media"><img src="assets/mtmwork-assets/img-6.jpg" alt="シャンプー3本目｜美容ショートの動画カバー" loading="lazy"></div><div class="tile-meta">美容・商品紹介</div><strong>シャンプー3本目｜美容ショート</strong><span>動画・台本を見る →</span></a><a class="portfolio-tile" href="videos/saeki/"><div class="tile-media"><img src="assets/mtmwork-assets/saeki-tsucho.jpg" alt="父の通帳を見た瞬間｜相続ショートの動画カバー" loading="lazy"></div><div class="tile-meta">情報・ストーリー</div><strong>父の通帳を見た瞬間｜相続ショート</strong><span>動画・台本を見る →</span></a></div>
-        <p class="portfolio-more"><a href="videos/">動画作品8本と台本を見る →</a></p>
-      </section>
       <section id="works" aria-labelledby="works-h">
-        <div class="sec-head"><h2 id="works-h">Web・LP制作</h2></div>
-        <div id="works-sites" class="portfolio-tiles"><a class="portfolio-tile" href="sites/akari/"><div class="tile-media"><img src="assets/mtmwork-assets/akari-lp.jpg" alt="あかり｜恋愛相談LPの制作画面" loading="lazy"></div><div class="tile-meta">恋愛相談LP</div><strong>あかり｜恋愛相談LP</strong><span>制作詳細を見る →</span></a><a class="portfolio-tile" href="sites/restaurant-career/"><div class="tile-media"><div class="tile-no-image" aria-label="飲食の仕事のプレビュー">飲食の仕事</div></div><div class="tile-meta">飲食業界・転職</div><strong>飲食の仕事｜情報サイト</strong><span>制作詳細を見る →</span></a><a class="portfolio-tile" href="sites/inheritance/"><div class="tile-media"><img src="assets/mtmwork-assets/img-2.jpg" alt="相続情報サイトの制作画面" loading="lazy"></div><div class="tile-meta">相続・情報サイト</div><strong>相続情報サイト</strong><span>制作詳細を見る →</span></a><a class="portfolio-tile" href="sites/career/"><div class="tile-media"><img src="assets/mtmwork-assets/img-3.jpg" alt="転職情報サイトの制作画面" loading="lazy"></div><div class="tile-meta">転職・LP</div><strong>転職情報サイト</strong><span>制作詳細を見る →</span></a></div>
-        <p class="portfolio-more" id="lp-process">各作品のページから、制作内容と公開サイトを確認できます。</p>
+        <div class="sec-head">
+          <h2 id="works-h">サイト・LP制作例</h2>
+        </div>
+        <div class="works" id="works-sites">
+          <div class="site-work">
+            <img class="site-shot" src="assets/mtmwork-assets/akari-lp.jpg" alt="あかりの恋の夜間受付LP。暗い夜の背景に『既読のまま、三ヶ月。』のコピーと、光るスマートフォンが配置されています" width="1057" height="873" loading="lazy" />
+            <div class="site-meta">
+              <h3 class="site-name">あかりの恋愛相談LP</h3>
+              <span class="tag">恋愛相談LP</span>
+            </div>
+            <p class="work-note">既読のまま進まない恋の悩みに寄り添い、LINEでの相談と特典案内へつなぐLPです。</p>
+            <a class="open" href="https://hoyu.pages.dev/" target="_blank" rel="noopener noreferrer">恋愛相談LPへ ↗</a>
+          </div>
+          <div class="site-work">
+            <div class="site-shot itk-preview" role="img" aria-label="飲食の仕事のトップページ。提供されたスクリーンショットに合わせ、ヘッダーを外して深緑の見出しパネルと飲食店の写真を配置したプレビュー">
+              <div class="itk-preview-hero">
+                <div class="itk-preview-copy">
+                  <div class="itk-preview-rule"></div>
+                  <span class="itk-preview-kicker">飲食の仕事をしている人へ</span>
+                  <strong class="itk-preview-title">また、店のこと<br>を<br>考えてる。</strong>
+                  <span class="itk-preview-lead">帰り道も、休みの日も。<br>「私が抜けたら、どうなるんだろう」って。</span>
+                  <span class="itk-preview-desc">店のことはよく分かる。だからこそ、自分のことを後回しにしてしまう。そんなとき、少しだけ読んでほしい話を集めました。</span>
+                  <span class="itk-preview-cta">話を読む　↓</span>
+                </div>
+                <img class="itk-preview-photo" src="https://images.pexels.com/photos/32010784/pexels-photo-32010784.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1400" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="site-meta">
+              <h3 class="site-name">飲食の仕事｜飲食業界向け転職情報サイト</h3>
+              <span class="tag">Webサイト・LP制作</span>
+            </div>
+            <p class="work-note">飲食店で働く人の悩みに寄り添い、記事から転職相談へつなぐ情報サイトです。</p>
+            <a class="open" href="https://itk-work.pages.dev/" target="_blank" rel="noopener noreferrer">サイトを見る ↗</a>
+          </div>
+          <div class="site-work">
+            <img class="site-shot" src="assets/mtmwork-assets/img-2.jpg" alt="相続情報サイトのトップページのスクリーンショットです" width="859" height="760" loading="lazy" />
+            <div class="site-meta">
+              <h3 class="site-name">相続情報サイト</h3>
+              <span class="tag">Webサイト制作</span>
+            </div>
+            <p class="work-note">相続の聞き書きの活動を記事と無料チェックで紹介し、相談先の検討へつなぐ情報サイトです。</p>
+            <a class="open" href="https://saeki-souzoku.com/" target="_blank" rel="noopener noreferrer">サイトを見る ↗</a>
+          </div>
+          <div class="site-work">
+            <img class="site-shot" src="assets/mtmwork-assets/img-3.jpg" alt="転職情報サイトのトップページのスクリーンショットです" width="859" height="760" loading="lazy" />
+            <div class="site-meta">
+              <h3 class="site-name">転職情報サイト</h3>
+              <span class="tag">動きのあるLP</span>
+            </div>
+            <p class="work-note">求人票の曖昧な表現を面接で使える質問に変え、転職相談へつなぐLPです。</p>
+            <a class="open" href="https://sato-job.app1008.workers.dev/" target="_blank" rel="noopener noreferrer">LPを見る ↗</a>
+          </div>
+        </div>
+
+        <section class="craft-section" id="lp-process" aria-labelledby="lp-process-title">
+          <p class="craft-eyebrow">サイト・LP制作について</p>
+          <h3 id="lp-process-title">伝えたい情報を整理し、行動につながるページを制作します。</h3>
+          <p>文章・見出し・導線に加え、SEOやスマホでの読みやすさも考えて仕上げます。</p>
+          <div class="craft-build" aria-labelledby="chat-only-build-title">
+            <h4 id="chat-only-build-title">ChatGPTのチャットからサイト制作まで。</h4>
+            <p>「飲食の仕事」「佐藤の転職情報LP」は、ChatGPTのチャットで企画・文章・デザイン・実装・公開まで制作しました。Claude Code・Codexも使用しています。</p>
+          </div>
+        </section>
       </section>
-      <section id="long-works" aria-labelledby="long-h">
-        <span id="works-plots" class="anchor-offset"></span>
-        <div class="sec-head"><h2 id="long-h">YouTube長尺動画・台本</h2></div>
-        <a class="portfolio-long" href="youtube/kidoku-three-months/"><span class="portfolio-long-sub">5分8秒・全8章</span><strong>既読のまま、三ヶ月。</strong><span>動画・台本全文を見る →</span></a>
+
+      <section id="video-works" aria-label="動画・台本の制作例">
+        <h3 class="sub-head" id="works-plots">YouTube長尺動画作例｜企画・構成・映像制作</h3>
+        <article class="plot-sample long-film-sample" aria-labelledby="sample-plot-title">
+          <p class="sample-label">自主制作／創作ストーリー／5分8秒・横型</p>
+          <h4 id="sample-plot-title">既読のまま、三ヶ月。</h4>
+          <p>返事を待つ夜を描いた、<a href="https://hoyu.pages.dev/" target="_blank" rel="noopener noreferrer">あかりの恋愛相談LP</a>のストーリー動画です。</p>
+          <div class="long-video-layout">
+            <div class="long-video-player">
+              <iframe src="https://drive.google.com/file/d/1SzRecxo6ZHmowUQtJk7WpcKipqI3Shd-/preview" title="長尺動画作例「既読のまま、三ヶ月。」" width="1920" height="1080" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+          </div>
+          
+          <section class="long-full-script" id="long-film-script" aria-labelledby="long-film-script-title">
+            <h5 id="long-film-script-title">台本全文｜全8章</h5>
+            <div class="long-script-chapter">
+              <h6>01｜既読のまま、三ヶ月。</h6>
+              <div class="long-script-voice">
+                <p>既読のまま、三ヶ月。</p>
+                <p>午前2時14分。</p>
+                <p>暗い部屋で、スマホの画面だけが光っていました。</p>
+                <p>開いていたのは、LINEのトーク画面。</p>
+                <p>最後のメッセージは、私が送った「おやすみ」</p>
+                <p>既読。</p>
+                <p>そのまま、三ヶ月。</p>
+              </div>
+              <p class="long-script-effect"><strong>演出</strong> スマホの青い光、窓の明滅、トーク画面の表示。通知音。</p>
+            </div>
+            <div class="long-script-chapter">
+              <h6>02｜返事を待ち続ける日常</h6>
+              <div class="long-script-voice">
+                <p>朝起きたら、まず通知を確認する。</p>
+                <p>仕事の休憩中にも、こっそり確認する。</p>
+                <p>お風呂から上がったら、また確認する。</p>
+                <p>来ていないことは、わかっていました。</p>
+                <p>それでも指は、勝手に画面を開いてしまうんです。</p>
+                <p>「もう忘れよう」</p>
+                <p>何度そう決めたか、数えるのはやめました。</p>
+                <p>決めた次の日の夜には、また「あの人、元気かな」と考えている自分がいたから。</p>
+              </div>
+              <p class="long-script-effect"><strong>演出</strong> 朝・昼・夜の場面転換。通知確認に合わせた画面の光。</p>
+            </div>
+            <div class="long-script-chapter">
+              <h6>03｜夜中の片付けと箱の発見</h6>
+              <div class="long-script-voice">
+                <p>ある夜、どうしても眠れなくて。</p>
+                <p>気を紛らわせようと、部屋の片付けを始めました。</p>
+                <p>棚の奥から出てきたのは、小さな箱。</p>
+                <p>学生の頃、友達と行った雑貨屋さんで、</p>
+                <p>「絵がきれいだから」という理由だけで買ったタロットでした。</p>
+                <p>結局、説明書を少し読んだだけで、一度もちゃんと使わないまま、しまい込んでいたもの。</p>
+                <p>いつもなら、そのまま棚に戻していたと思います。</p>
+                <p>でもその夜の私は、誰かに聞いてほしかったんです。</p>
+                <p>友達にはもう、同じ話を何度もしてしまっていたから。</p>
+                <p>「まだ言ってるの？」と思われるのが怖くて、これ以上は話せなかった。</p>
+                <p>だから、箱を開けました。</p>
+              </div>
+              <p class="long-script-effect"><strong>演出</strong> 回想場面のぼかし、暖色の照明。箱を開く動きと効果音。</p>
+            </div>
+            <div class="long-script-chapter">
+              <h6>04｜吊るされた男との出会い</h6>
+              <div class="long-script-voice">
+                <p>占い師でもない、ただの私が、</p>
+                <p>初めて自分のためにカードを一枚めくった夜です。</p>
+                <p>出てきたのは「吊るされた男」。</p>
+                <p>逆さまに吊られて、動けずに、ただそこにいる人。</p>
+                <p>笑ってしまいました。</p>
+                <p>だって、あまりにも私だったから。</p>
+              </div>
+              <p class="long-script-effect"><strong>演出</strong> カードを裏返す演出と光。反転直後は静けさを残す。</p>
+            </div>
+            <div class="long-script-chapter">
+              <h6>05｜問いの変化</h6>
+              <div class="long-script-voice">
+                <p>それまでの私の頭の中は、ずっとひとつの問いでした。</p>
+                <p>「あの人は、戻ってくるの？」</p>
+                <p>でも、そのカードを見ていたら、初めて違う問いが浮かんだんです。</p>
+                <p>「私は、いつまでここで待つつもりなんだろう」</p>
+                <p>カードは、あの人の気持ちを教えてくれたわけじゃありません。</p>
+                <p>返事が来る日も、教えてくれませんでした。</p>
+                <p>ただ、ずっと相手ばかり見ていた私に、</p>
+                <p>「あなた自身はどうしたいの？」と聞いてきた。</p>
+                <p>あの夜、泣いたのは、</p>
+                <p>返事が来なかったからじゃなくて、</p>
+                <p>自分の気持ちを三ヶ月ぶりに聞いてもらえた気がしたからです。</p>
+              </div>
+              <p class="long-script-effect"><strong>演出</strong> 冷たい青から琥珀色へ移行。問いが変わる場面で光をにじませ、ベル音。</p>
+            </div>
+            <div class="long-script-chapter">
+              <h6>06｜78枚のカードを学ぶ</h6>
+              <div class="long-script-voice">
+                <p>それから、78枚のカードを一枚ずつ学びました。</p>
+                <p>恋には、待つことが正解のときもある。</p>
+                <p>勇気を出して伝えることが必要なときもある。</p>
+                <p>そして、手放すことが、自分を守る選択になるときもある。</p>
+                <p>どれが正しいかは、人によって、時期によって違います。</p>
+                <p>私はその違いを、急がずに一緒に読み解ける人になりたかった。</p>
+              </div>
+              <p class="long-script-effect"><strong>演出</strong> ページをめくる動きと効果音。夜明けのような暖色。</p>
+            </div>
+            <div class="long-script-chapter">
+              <h6>07｜夜間受付が開く</h6>
+              <div class="long-script-voice">
+                <p>夜になると、昼間は平気なふりをしていた気持ちが出てきますよね。</p>
+                <p>ちゃんと仕事もした。笑って話もした。</p>
+                <p>なのに、布団に入った瞬間、またあの人のことを考えている。</p>
+                <p>だから、私の受付は夜に開きます。</p>
+                <p>返事が来ない恋も。</p>
+                <p>忘れられない恋も。</p>
+                <p>まだ終わらせたくない恋も。</p>
+                <p>ここでは、無理に結論を出さなくて大丈夫です。</p>
+                <p>あかりです。</p>
+                <p>あの夜の私が、一枚のカードで少しだけ呼吸できたように。</p>
+                <p>今夜、あなたの恋のそばにも、小さな灯りを置けたらと思っています。</p>
+              </div>
+              <p class="long-script-effect"><strong>演出</strong> ランプ点灯、琥珀色の光。名前の文字を浮かび上がらせる。</p>
+            </div>
+            <div class="long-script-chapter">
+              <h6>08｜視聴者の恋へつなぐ</h6>
+              <div class="long-script-voice">
+                <p>もし今夜、ひとりで抱えている恋があるなら。</p>
+                <p>今夜も、夜間受付は開いています。</p>
+                <p>まずは、眠れない夜に聴ける声と、琥珀の秘音を。</p>
+                <p>その恋、一旦お預かりします。</p>
+              </div>
+              <p class="long-script-effect"><strong>演出</strong> 案内から暗転へ。最後の台詞に合わせて文字を灯し、余韻を残す。</p>
+            </div>
+          </section>
+        </article>
+
+        <h3 class="sub-head" id="works-short-scripts">ショート動画台本</h3>
+        <article class="plot-sample" id="sample-short-script" aria-labelledby="sample-short-script-title">
+          <p class="sample-label">自主制作／美容ショート／17.97秒</p>
+          <h4 id="sample-short-script-title">「シャンプー3本目」</h4>
+          <p class="short-script-flow"><strong>台本の組み立て</strong>：冒頭のフック → 意外な結論 → 共感できる場面 → 問いと答え → もう一度問い → 結末 → 次の行動。問いを置いたらすぐに答えを渡し、最後まで見たくなる流れを意識しています。</p>
+          <div class="short-script-feature">
+            <figure class="short-script-video">
+              <video src="assets/mtmwork-assets/short-3.mp4" poster="assets/mtmwork-assets/img-6.jpg" controls playsinline preload="metadata" aria-label="美容ショート「シャンプー3本目」の制作動画">
+                <a href="assets/mtmwork-assets/short-3.mp4">ショート動画を開く</a>
+              </video>
+            </figure>
+            <div class="short-script-thinking">
+              <h5>ナレーション台本</h5>
+              <ol class="script-raw">
+                <li><time>0.00–3.26秒</time><span>40代、シャンプー3本目の人、洗う前の1分見て！？</span></li>
+                <li><time>3.26–5.28秒</time><span>迷子の原因、洗う前に決まってるかも。</span></li>
+                <li><time>5.28–7.29秒</time><span>濡らして、すぐシャンプー。やりがちじゃない？</span></li>
+                <li><time>7.29–8.57秒</time><span>その前に、1分だけ。</span></li>
+                <li><time>8.57–11.20秒</time><span>お湯で予洗い。それから泡立てて、頭皮へ。</span></li>
+                <li><time>11.20–12.57秒</time><span>じゃあ、4本目を買うのはいつ？</span></li>
+                <li><time>12.57–13.93秒</time><span>これを1週間やってから。</span></li>
+                <li><time>13.93–17.97秒</time><span>頭皮用が気になるなら、haru kurokamiスカルプ。使い方はプロフから。</span></li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <h3 class="sub-head" id="works-ttp">Claude Codeだけで作るショート動画</h3>
+        <article class="plot-sample ttp-sample" aria-labelledby="ttp-sample-title">
+          <h4 id="ttp-sample-title">「卒業証書」｜6.87秒の自主制作</h4>
+          <p>参考動画の演出を研究し、編集ソフトを使わずに制作した作例です。</p>
+          <div class="short-script-feature">
+            <figure class="short-script-video">
+              <video src="assets/application/graduation.mp4" poster="assets/application/graduation.jpg" controls playsinline preload="metadata" aria-label="卒業証書の自主制作ショート">
+                <a href="assets/application/graduation.mp4">動画を開く</a>
+              </video>
+            </figure>
+            <div class="short-script-thinking">
+              <h5>Premiere Pro・After Effectsを使わずに、ここまで制作できます。</h5>
+              <p>画像・テロップ・効果音を組み合わせ、動きや切り替えのタイミングまでClaude Codeで制御しています。</p>
+              <p class="reference-video-action"><a class="reference-video-btn" href="https://www.youtube.com/shorts/P8z-8GQ-9P4" target="_blank" rel="noopener noreferrer">参考動画を見る <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </div>
+        </article>
+
+        <h3 class="sub-head" id="works-shorts">ショート動画作例</h3>
+        <div class="shorts">
+          <figure class="short">
+            <div class="frame">
+              <video src="assets/mtmwork-assets/short-1.mp4" poster="assets/mtmwork-assets/img-4.jpg" controls playsinline preload="none" aria-label="職場あるあるショート"></video>
+              <button type="button" class="play-btn" aria-label="職場あるあるショートを再生する">
+                <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M3 1.8v14.4L15 9z"/></svg>
+              </button>
+              <div class="play-error" hidden>
+                <p>この環境では動画を再生できませんでした</p>
+                <a href="assets/mtmwork-assets/short-1.mp4">動画ファイルを開く</a>
+              </div>
+            </div>
+            <figcaption><strong>職場あるあるショート</strong><span class="short-desc">身近な職場の悩みを、共感から結末へつなぐショート。</span></figcaption>
+          </figure>
+          <figure class="short">
+            <div class="frame">
+              <video src="assets/mtmwork-assets/short-2.mp4" poster="assets/mtmwork-assets/img-5.jpg" controls playsinline preload="none" aria-label="雷が落ちたカード"></video>
+              <button type="button" class="play-btn" aria-label="雷が落ちたカードを再生する">
+                <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M3 1.8v14.4L15 9z"/></svg>
+              </button>
+              <div class="play-error" hidden>
+                <p>この環境では動画を再生できませんでした</p>
+                <a href="assets/mtmwork-assets/short-2.mp4">動画ファイルを開く</a>
+              </div>
+            </div>
+            <figcaption><strong>雷が落ちたカード</strong><span class="short-desc">カードをめくる瞬間を見せ場にした、占い動画の演出例。</span></figcaption>
+          </figure>
+          <figure class="short">
+            <div class="frame">
+              <video src="assets/mtmwork-assets/saeki-tsucho.mp4" poster="assets/mtmwork-assets/saeki-tsucho.jpg" controls playsinline preload="none" aria-label="父の通帳を見た瞬間"></video>
+              <button type="button" class="play-btn" aria-label="父の通帳を見た瞬間を再生する">
+                <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M3 1.8v14.4L15 9z"/></svg>
+              </button>
+              <div class="play-error" hidden>
+                <p>この環境では動画を再生できませんでした</p>
+                <a href="assets/mtmwork-assets/saeki-tsucho.mp4">動画ファイルを開く</a>
+              </div>
+            </div>
+            <figcaption><strong>父の通帳を見た瞬間</strong><span class="short-desc">ナレーションもAIで再現。通帳や紙束の映像、字幕、効果音で家族のお金をめぐる不安を描きました。</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="design-works" aria-label="バナー・SNS画像の制作例">
+        <h3 class="sub-head" id="works-banners">バナー・SNS画像</h3>
+        <div class="gallery">
+          <figure class="g-item">
+            <img src="assets/mtmwork-assets/img-7.jpg" alt="カフェのSNS投稿画像の作例です" loading="lazy" />
+            <figcaption>カフェのSNS投稿画像</figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/mtmwork-assets/banner-nagi.jpg" alt="「朝に見る優先順位」と題した正方形の投稿バナーの作例です" loading="lazy" />
+            <figcaption>朝に見る優先順位</figcaption>
+          </figure>
+          <figure class="g-item banner-wide" id="banner-retro-sample">
+            <img src="assets/mtmwork-assets/banner-retro-bookcoffee.webp" alt="古本と珈琲。クリーム色の古紙に深い青緑と朱色の2色インクを重ね、読書する人物を版画・網点印刷風に描いた横長バナー" width="1672" height="941" loading="lazy" />
+            <figcaption>古本と珈琲｜レトロ印刷風・横長バナー</figcaption>
+
+          </figure>
+        </div>
       </section>
 
       <!-- About -->
@@ -898,7 +1208,7 @@
           <h2 id="about-h">About</h2>
         </div>
         <div class="about">
-          <p>飲食店での現場経験を活かし、ショート動画とWeb・LPの制作をしています。</p>
+          <p>飲食店のキッチンで働きながら、副業でサイト・動画・画像の制作をしています。</p>
           <p>動画・SNS制作は継続的なご依頼を中心に、サイト・LP制作は単発のご相談にも対応します。ご連絡は、ご利用中のサービスのメッセージ機能からお願いします。</p>
           <dl class="about-list">
             <div class="about-row">
@@ -927,6 +1237,41 @@
         }
       })();
     </script>
-
+    <script>
+      (function () {
+        var frames = document.querySelectorAll(".short .frame");
+        Array.prototype.forEach.call(frames, function (frame) {
+          var video = frame.querySelector("video");
+          var btn = frame.querySelector(".play-btn");
+          var err = frame.querySelector(".play-error");
+          if (!video || !btn) return;
+          var watchdog = null;
+          function showError() {
+            if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+            btn.hidden = true;
+            if (err) err.hidden = false;
+          }
+          btn.addEventListener("click", function () {
+            try {
+              var p = video.play();
+              if (p && typeof p.catch === "function") {
+                p.catch(function () {});
+              }
+            } catch (e) {}
+            if (watchdog) clearTimeout(watchdog);
+            watchdog = setTimeout(function () {
+              if (video.paused && video.currentTime === 0 && !frame.classList.contains("is-playing")) {
+                showError();
+              }
+            }, 8000);
+          });
+          video.addEventListener("playing", function () {
+            if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+            frame.classList.add("is-playing");
+          });
+          video.addEventListener("error", showError, true);
+        });
+      })();
+    </script>
   </body>
 </html>
