@@ -437,6 +437,22 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
   .cover-title{font-size:clamp(14px,3.8vw,19px)}
   .cover-footer{min-height:19px;padding-top:3px}
 }
+
+/* Stable category layout: never animate document height during anchor scrolling. */
+main > .stage[aria-hidden="true"]{
+  display:none !important;
+  transition:none !important;
+}
+main > .stage[aria-hidden="false"]{
+  display:block !important;
+  grid-template-rows:none;
+  opacity:1;
+  visibility:visible;
+  transition:none !important;
+}
+main > .stage[aria-hidden="false"] .work{
+  animation:none !important;
+}
 </style></head><body><main class="wrap"><section class="hero cover-hero" aria-labelledby="title">
  <div class="cover-heading">
    <div class="cover-brand"><h1 id="title">MTMwork</h1></div>
@@ -546,91 +562,21 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
     'stage-banners': 'works-banners'
   };
   const allowedAnchors = ['works-shorts','works-short-scripts','works-real-estate','works-school','works-ttp','works-sites','works-banners','works-plots'];
-  let navigationVersion = 0;
-
-  // Do not scroll while a panel is expanding/collapsing: its changing height
-  // moves the destination during smooth scrolling, especially on mobile.
-  function alignAfterLayout(panel, destination, wasClosed, version) {
-    let finished = false;
-    let fallback;
-    function finish() {
-      if (finished) return;
-      finished = true;
-      panel.removeEventListener('transitionend', onTransitionEnd);
-      if (fallback) clearTimeout(fallback);
-      if (version !== navigationVersion || panel.getAttribute('aria-hidden') !== 'false') return;
-      requestAnimationFrame(() => {
-        if (version !== navigationVersion) return;
-        const getTarget = () => Math.max(0, Math.round(window.scrollY + destination.getBoundingClientRect().top - 16));
-        const target = getTarget();
-
-        // Animate only after the accordion has settled, otherwise the moving
-        // panel height can pull the scroll position away from its heading.
-        if (reduced.matches || Math.abs(window.scrollY - target) < 3) {
-          window.scrollTo({top:target, behavior:'instant'});
-          return;
-        }
-
-        let corrected = false;
-        let fallback;
-        const correctAfterScroll = () => {
-          if (corrected) return;
-          corrected = true;
-          window.removeEventListener('scrollend', correctAfterScroll);
-          clearTimeout(fallback);
-          if (version !== navigationVersion || panel.getAttribute('aria-hidden') !== 'false') return;
-          const delta = destination.getBoundingClientRect().top - 16;
-          if (Math.abs(delta) > 3) {
-            // Correct mobile browser toolbar shifts without a second animation.
-            const root = document.documentElement;
-            const prior = root.style.scrollBehavior;
-            root.style.scrollBehavior = 'auto';
-            window.scrollTo({top:getTarget(), behavior:'instant'});
-            root.style.scrollBehavior = prior;
-          }
-        };
-
-        window.addEventListener('scrollend', correctAfterScroll);
-        fallback = window.setTimeout(correctAfterScroll, 950);
-        window.scrollTo({top:target, behavior:'smooth'});
-      });
-    }
-    function onTransitionEnd(event) {
-      if (event.target === panel && event.propertyName === 'grid-template-rows') finish();
-    }
-    if (wasClosed && !reduced.matches) {
-      panel.addEventListener('transitionend', onTransitionEnd);
-      fallback = window.setTimeout(finish, 760);
-    } else {
-      requestAnimationFrame(finish);
-    }
-  }
-
-  // Begin moving on the tap, using the hero boundary as a stable position.
-  // Accordion transitions change panel heights but not the hero's bottom edge.
-  function beginImmediateScroll(panel, destination) {
-    if (reduced.matches) return;
-    const hero = document.querySelector('.cover-hero');
-    if (!hero) return;
-    const offsetWithinPanel = destination.getBoundingClientRect().top - panel.getBoundingClientRect().top;
-    const target = Math.max(0, Math.round(
-      window.scrollY + hero.getBoundingClientRect().bottom + offsetWithinPanel - 16
-    ));
-    window.scrollTo({top:target, behavior:'smooth'});
-  }
-
+  // Panel visibility changes instantly so its height is stable before scrolling.
+  // One native scroll prevents competing animations and position corrections.
   function navigateToWork(panelId, anchorId, writeHash = true) {
     const panel = document.getElementById(panelId);
     const destination = document.getElementById(anchorId);
     if (!panel || !destination) return;
-    const wasClosed = panel.getAttribute('aria-hidden') !== 'false';
-    const version = ++navigationVersion;
+
     setPanel(panelId, true);
     if (anchorId === 'works-short-scripts') destination.open = true;
     if (writeHash) history.replaceState(null, '', '#' + anchorId);
-    // The movement starts immediately; alignment is confirmed after expansion.
-    beginImmediateScroll(panel, destination);
-    alignAfterLayout(panel, destination, wasClosed, version);
+
+    const target = Math.max(0, Math.round(
+      window.scrollY + destination.getBoundingClientRect().top - 16
+    ));
+    window.scrollTo({ top: target, left: 0, behavior: nativeBehavior() });
   }
 
   function followHash() {
@@ -652,7 +598,6 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
     const anchor = categoryAnchors[panelId];
     if (!anchor) return;
     if (btn.getAttribute('aria-expanded') === 'true') {
-      ++navigationVersion; // Cancel any delayed alignment from a prior tap.
       setPanel(panelId, false);
       history.replaceState(null, '', location.pathname + location.search);
     } else {
