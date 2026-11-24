@@ -18,14 +18,15 @@ jobs:
           persist-credentials: true
       - name: Install Drive downloader
         run: python -m pip install -q gdown
-      - name: Install ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install bundled ffmpeg
+        run: python -m pip install -q imageio-ffmpeg
       - name: Convert the five short demos and extract actual Akari cover still
         shell: bash
         run: |
           python - <<'PY'
           import re, os, subprocess, tempfile, pathlib, sys
           import gdown
+          import imageio_ffmpeg
           
           root=pathlib.Path.cwd()
           out=root/"assets"/"mtmwork-assets"
@@ -44,6 +45,7 @@ jobs:
               if len(re.findall(pat,html))!=1:
                   raise Exception("Expected one iframe for "+drive_id)
           def cmd(*args):
+              args=(imageio_ffmpeg.get_ffmpeg_exe(),)+args[1:] if args[0]=="ffmpeg" else args
               print("+"," ".join(map(str,args)),flush=True)
               subprocess.run(list(map(str,args)),check=True)
           with tempfile.TemporaryDirectory(prefix="mtmwork-") as tmp:
