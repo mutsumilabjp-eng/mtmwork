@@ -606,6 +606,19 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
     }
   }
 
+  // Begin moving on the tap, using the hero boundary as a stable position.
+  // Accordion transitions change panel heights but not the hero's bottom edge.
+  function beginImmediateScroll(panel, destination) {
+    if (reduced.matches) return;
+    const hero = document.querySelector('.cover-hero');
+    if (!hero) return;
+    const offsetWithinPanel = destination.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    const target = Math.max(0, Math.round(
+      window.scrollY + hero.getBoundingClientRect().bottom + offsetWithinPanel - 16
+    ));
+    window.scrollTo({top:target, behavior:'smooth'});
+  }
+
   function navigateToWork(panelId, anchorId, writeHash = true) {
     const panel = document.getElementById(panelId);
     const destination = document.getElementById(anchorId);
@@ -615,6 +628,8 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
     setPanel(panelId, true);
     if (anchorId === 'works-short-scripts') destination.open = true;
     if (writeHash) history.replaceState(null, '', '#' + anchorId);
+    // The movement starts immediately; alignment is confirmed after expansion.
+    beginImmediateScroll(panel, destination);
     alignAfterLayout(panel, destination, wasClosed, version);
   }
 
