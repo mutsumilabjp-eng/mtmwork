@@ -143,8 +143,10 @@ body{background:var(--paper)}
 .cover-short .placeholder-2{background:#b4a894}
 .cover-mosaic img{display:block;height:100%;width:100%;object-fit:cover;object-position:center center;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
 .portfolio-cover:hover .cover-mosaic img{transform:scale(1.035)}
-.cover-short{grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr}
-.cover-short .mosaic-cell:first-child{grid-row:span 2}.cover-short .mosaic-cell:first-child img{object-position:50% 28%}
+.cover-short{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:3px;background:#edece7}
+.cover-short .mosaic-cell{height:100%;width:100%;background:#eeede7}
+.cover-short .mosaic-cell:first-child{grid-row:auto}
+.cover-short .mosaic-cell img{width:100%;height:100%;object-fit:contain;object-position:center;background:#eeede7}
 .cover-site{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.12fr}
 .cover-site .mosaic-cell:first-child{grid-column:span 2}.cover-site img{object-position:top}
 .cover-banner{grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr}
@@ -234,6 +236,21 @@ footer.portfolio-footer{display:block;margin:0;padding:0;background:transparent;
 @media(max-width:760px){.portfolio-footer-main{grid-template-columns:1fr;gap:28px;padding:26px 0 30px}.footer-wordmark{font-size:clamp(42px,12vw,72px)}.portfolio-footer-brand p{font-size:12px;margin-top:12px}.footer-work-link{min-height:62px}.footer-genre-label{font-size:9px}}
 @media(max-width:390px){.footer-work-link{font-size:11px;padding:10px 7px;gap:6px}.footer-link-number{min-width:23px;height:23px;font-size:9px}.footer-link-plus{font-size:15px}.footer-wordmark-small{font-size:8px;margin-left:4px}}
 
+
+/* v9.1: restore uncropped vertical 9:16 short covers; compact centered footer */
+.cover-short .mosaic-cell{aspect-ratio:auto;min-width:0;min-height:0}
+.cover-short .mosaic-cell img{object-fit:contain !important;object-position:center !important}
+.portfolio-footer-container{width:100%;max-width:1440px;margin-inline:auto}
+footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:center}
+.portfolio-footer-head{justify-content:center;padding:10px 0;border-bottom:0}
+.portfolio-footer-main{display:flex;flex-direction:column;align-items:center;gap:20px;padding:18px 0 26px}
+.portfolio-footer-brand{width:100%;text-align:center}
+.portfolio-footer-brand .footer-wordmark{font-size:clamp(24px,3.3vw,34px);line-height:1.3;letter-spacing:.02em;font-weight:700;white-space:normal}
+.portfolio-footer-brand p{font-size:clamp(11px,1.1vw,13px);line-height:1.85;margin:8px auto 0;max-width:480px;color:#555b53}
+.portfolio-footer-nav{width:min(100%,560px);margin:0 auto;text-align:center}
+.portfolio-footer-nav .footer-genre-label{margin-bottom:12px}
+.portfolio-footer-bottom{justify-content:center;text-align:center;padding:13px 0}
+@media(max-width:760px){.portfolio-footer-main{gap:16px;padding:18px 0 24px}.portfolio-footer-brand .footer-wordmark{font-size:26px}.portfolio-footer-brand p{font-size:12px}.portfolio-footer-nav{width:100%}}
 </style></head><body><main class="wrap"><section class="hero cover-hero" aria-labelledby="title">
  <div class="cover-heading">
    <div class="cover-brand"><span class="brand-eyebrow">DESIGN / MOTION / WEB</span><h1 id="title">MTMwork<span class="brand-small"> / PORTFOLIO</span></h1></div>
@@ -293,14 +310,12 @@ footer.portfolio-footer{display:block;margin:0;padding:0;background:transparent;
 </div></section></div></div></section></main><div class="portfolio-footer-container">
 <footer class="footer portfolio-footer" aria-label="サイトフッター">
   <div class="portfolio-footer-head">
-    <span>MTMwork / SELECTED WORKS</span>
     <button type="button" class="footer-to-top">PAGE TOP <span aria-hidden="true">↑</span></button>
   </div>
   <div class="portfolio-footer-main">
     <div class="portfolio-footer-brand">
-      <span class="footer-genre-label">DESIGN / MOTION / WEB</span>
-      <strong class="footer-wordmark">MTMwork<span class="footer-wordmark-small"> / PORTFOLIO</span></strong>
-      <p>企画から、映像・Web・画像まで。<br>伝える順番を考え、形にする。</p>
+      <strong class="footer-wordmark">MTMwork</strong>
+      <p>ご連絡は、ご利用中のサービスのメッセージ機能からお願いします。</p>
     </div>
     <nav class="portfolio-footer-nav" aria-label="作品カテゴリへ移動">
       <span class="footer-genre-label">EXPLORE THE WORKS</span>
@@ -312,7 +327,7 @@ footer.portfolio-footer{display:block;margin:0;padding:0;background:transparent;
       </div>
     </nav>
   </div>
-  <div class="portfolio-footer-bottom"><span>© 2026 MTMwork</span><span>DESIGNED TO COMMUNICATE.</span></div>
+  <div class="portfolio-footer-bottom"><span>© 2026 MTMwork</span></div>
 </footer></div><button aria-label="ページの一番上へ戻る" class="back-to-top" id="back-to-top" title="一番上へ戻る" type="button">↑</button><script>(function(){
   'use strict';
   const buttons = Array.from(document.querySelectorAll('.genre-button'));
