@@ -398,66 +398,94 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
     });
   }
 
-  function followHash() {
-    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
-    const allowed = ['works-shorts','works-short-scripts','works-real-estate','works-school','works-ttp','works-sites','works-banners','works-plots'];
-    if (!allowed.includes(id)) return;
-    if (!id) return;
-    const item = document.getElementById(id);
-    if (!item) return;
-    const panel = item.closest('.stage');
-    if (panel) {
-      const previouslyHidden = panel.getAttribute('aria-hidden') === 'true';
-      setPanel(panel.id, true);
-      if (id === 'works-short-scripts') item.open = true;
-      // Let the expansion finish before measuring the scroll destination.
-      const delay = previouslyHidden && !reduced.matches ? 710 : 30;
-      window.setTimeout(() => {
-        if (location.hash.slice(1) === id) {
-          item.scrollIntoView({behavior:nativeBehavior(), block:'start'});
-        }
-      }, delay);
+  const categoryAnchors = {
+    'stage': 'works-shorts',
+    'stage-youtube': 'works-plots',
+    'stage-sites': 'works-sites',
+    'stage-banners': 'works-banners'
+  };
+  const allowedAnchors = ['works-shorts','works-short-scripts','works-real-estate','works-school','works-ttp','works-sites','works-banners','works-plots'];
+  let navigationVersion = 0;
+
+  // Do not scroll while a panel is expanding/collapsing: its changing height
+  // moves the destination during smooth scrolling, especially on mobile.
+  function alignAfterLayout(panel, destination, wasClosed, version) {
+    let finished = false;
+    let fallback;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      panel.removeEventListener('transitionend', onTransitionEnd);
+      if (fallback) clearTimeout(fallback);
+      if (version !== navigationVersion || panel.getAttribute('aria-hidden') !== 'false') return;
+      requestAnimationFrame(() => {
+        if (version !== navigationVersion) return;
+        const html = document.documentElement;
+        const oldScrollBehavior = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        // Use an exact scroll position instead of scrollIntoView(smooth);
+        // account for a small top breathing space on every device.
+        const place = () => {
+          const y = Math.max(0, Math.round(window.scrollY + destination.getBoundingClientRect().top - 16));
+          window.scrollTo(0, y);
+        };
+        place();
+        // One final correction after mobile browser chrome/layout adjustment.
+        requestAnimationFrame(() => {
+          if (version === navigationVersion) place();
+          html.style.scrollBehavior = oldScrollBehavior;
+        });
+      });
+    }
+    function onTransitionEnd(event) {
+      if (event.target === panel && event.propertyName === 'grid-template-rows') finish();
+    }
+    if (wasClosed && !reduced.matches) {
+      panel.addEventListener('transitionend', onTransitionEnd);
+      fallback = window.setTimeout(finish, 760);
     } else {
-      item.scrollIntoView({behavior:nativeBehavior(), block:'start'});
+      requestAnimationFrame(finish);
     }
   }
 
-  // Footer navigation always opens the category, then aligns the first example heading.
-  // Wait for the accordion's 670 ms grid transition before calculating the offset.
-  window.mtmOpenToExamples = function (id) {
-    const hashes = {'stage':'works-shorts','stage-youtube':'works-plots','stage-sites':'works-sites','stage-banners':'works-banners'};
-    const panel = document.getElementById(id);
-    const destination = document.getElementById(hashes[id]);
+  function navigateToWork(panelId, anchorId, writeHash = true) {
+    const panel = document.getElementById(panelId);
+    const destination = document.getElementById(anchorId);
     if (!panel || !destination) return;
-    const wasHidden = panel.getAttribute('aria-hidden') === 'true';
-    setPanel(id, true);
-    history.replaceState(null, '', '#' + hashes[id]);
-    window.setTimeout(() => {
-      if (panel.getAttribute('aria-hidden') === 'false') {
-        destination.scrollIntoView({behavior:nativeBehavior(), block:'start'});
-      }
-    }, wasHidden && !reduced.matches ? 740 : 30);
+    const wasClosed = panel.getAttribute('aria-hidden') !== 'false';
+    const version = ++navigationVersion;
+    setPanel(panelId, true);
+    if (anchorId === 'works-short-scripts') destination.open = true;
+    if (writeHash) history.replaceState(null, '', '#' + anchorId);
+    alignAfterLayout(panel, destination, wasClosed, version);
+  }
+
+  function followHash() {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!allowedAnchors.includes(id)) return;
+    const heading = document.getElementById(id);
+    const panel = heading?.closest('.stage');
+    if (panel) navigateToWork(panel.id, id, false);
+  }
+
+  // Top covers and footer navigation use the exact same settled-layout scroll.
+  window.mtmOpenToExamples = function (panelId) {
+    const anchor = categoryAnchors[panelId];
+    if (anchor) navigateToWork(panelId, anchor);
   };
 
   buttons.forEach(btn => btn.addEventListener('click', () => {
-    const alreadyOpen = btn.getAttribute('aria-expanded') === 'true';
-    const target = btn.dataset.target;
-    setPanel(target, !alreadyOpen);
-    const hashes = {'stage':'works-shorts','stage-youtube':'works-plots','stage-sites':'works-sites','stage-banners':'works-banners'};
-    if (!alreadyOpen) {
-      history.replaceState(null, '', '#' + hashes[target]);
-      // The content opens directly below the full-screen gallery.
-      window.setTimeout(() => {
-        const panel = document.getElementById(target);
-        if (panel && panel.getAttribute('aria-hidden') === 'false') {
-          panel.scrollIntoView({behavior:nativeBehavior(), block:'start'});
-        }
-      }, reduced.matches ? 0 : 95);
-    } else {
+    const panelId = btn.dataset.target;
+    const anchor = categoryAnchors[panelId];
+    if (!anchor) return;
+    if (btn.getAttribute('aria-expanded') === 'true') {
+      ++navigationVersion; // Cancel any delayed alignment from a prior tap.
+      setPanel(panelId, false);
       history.replaceState(null, '', location.pathname + location.search);
+    } else {
+      navigateToWork(panelId, anchor);
     }
   }));
-
 
   window.addEventListener('hashchange', followHash);
   window.addEventListener('popstate', followHash);
