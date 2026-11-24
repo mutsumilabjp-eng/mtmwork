@@ -420,21 +420,38 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
       if (version !== navigationVersion || panel.getAttribute('aria-hidden') !== 'false') return;
       requestAnimationFrame(() => {
         if (version !== navigationVersion) return;
-        const html = document.documentElement;
-        const oldScrollBehavior = html.style.scrollBehavior;
-        html.style.scrollBehavior = 'auto';
-        // Use an exact scroll position instead of scrollIntoView(smooth);
-        // account for a small top breathing space on every device.
-        const place = () => {
-          const y = Math.max(0, Math.round(window.scrollY + destination.getBoundingClientRect().top - 16));
-          window.scrollTo(0, y);
+        const getTarget = () => Math.max(0, Math.round(window.scrollY + destination.getBoundingClientRect().top - 16));
+        const target = getTarget();
+
+        // Animate only after the accordion has settled, otherwise the moving
+        // panel height can pull the scroll position away from its heading.
+        if (reduced.matches || Math.abs(window.scrollY - target) < 3) {
+          window.scrollTo({top:target, behavior:'instant'});
+          return;
+        }
+
+        let corrected = false;
+        let fallback;
+        const correctAfterScroll = () => {
+          if (corrected) return;
+          corrected = true;
+          window.removeEventListener('scrollend', correctAfterScroll);
+          clearTimeout(fallback);
+          if (version !== navigationVersion || panel.getAttribute('aria-hidden') !== 'false') return;
+          const delta = destination.getBoundingClientRect().top - 16;
+          if (Math.abs(delta) > 3) {
+            // Correct mobile browser toolbar shifts without a second animation.
+            const root = document.documentElement;
+            const prior = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo({top:getTarget(), behavior:'instant'});
+            root.style.scrollBehavior = prior;
+          }
         };
-        place();
-        // One final correction after mobile browser chrome/layout adjustment.
-        requestAnimationFrame(() => {
-          if (version === navigationVersion) place();
-          html.style.scrollBehavior = oldScrollBehavior;
-        });
+
+        window.addEventListener('scrollend', correctAfterScroll);
+        fallback = window.setTimeout(correctAfterScroll, 950);
+        window.scrollTo({top:target, behavior:'smooth'});
       });
     }
     function onTransitionEnd(event) {
