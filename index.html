@@ -296,6 +296,47 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
   .cover-hero .brand-small {font-size:10px}
 }
 
+
+/* PC masthead: balance the title and introductory copy, without altering mobile. */
+@media (min-width:761px) {
+  .cover-heading{
+    display:grid;
+    grid-template-columns:minmax(230px,32%) minmax(0,1fr);
+    gap:clamp(24px,3.5vw,54px);
+    align-items:center;
+  }
+  .cover-brand{min-width:0;width:100%}
+  .cover-hero h1{
+    font-size:clamp(39px,4.4vw,59px);
+    line-height:1.1;
+    letter-spacing:-.04em;
+    margin:0;
+  }
+  .cover-about{
+    min-width:0;
+    display:grid;
+    grid-template-columns:56px minmax(0,1fr);
+    column-gap:12px;
+    row-gap:8px;
+    align-items:start;
+    padding-bottom:0;
+  }
+  .cover-about .first-about-label{
+    font-size:11px;
+    line-height:1.65;
+  }
+  .cover-about p{
+    max-width:780px;
+    font-size:clamp(13px,1.15vw,15px);
+    line-height:1.65;
+  }
+  .cover-tool-line{
+    grid-column:2;
+    font-size:clamp(11px,.94vw,13px);
+    line-height:1.5;
+    margin-top:0;
+  }
+}
 </style></head><body><main class="wrap"><section class="hero cover-hero" aria-labelledby="title">
  <div class="cover-heading">
    <div class="cover-brand"><h1 id="title">MTMwork</h1></div>
