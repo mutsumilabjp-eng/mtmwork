@@ -18,6 +18,8 @@ jobs:
           persist-credentials: true
       - name: Install Drive downloader
         run: python -m pip install -q gdown
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Convert the five short demos and extract actual Akari cover still
         shell: bash
         run: |
