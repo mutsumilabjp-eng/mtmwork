@@ -326,7 +326,6 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
   <div class="portfolio-footer-main">
     <div class="portfolio-footer-brand">
       <strong class="footer-wordmark">MTMwork</strong>
-      <p>ご連絡は、ご利用中のサービスのメッセージ機能からお願いします。</p>
     </div>
     <nav class="portfolio-footer-nav" aria-label="作品カテゴリへ移動">
       <span class="footer-genre-label">EXPLORE THE WORKS</span>
@@ -392,6 +391,23 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
     }
   }
 
+  // Footer navigation always opens the category, then aligns the first example heading.
+  // Wait for the accordion's 670 ms grid transition before calculating the offset.
+  window.mtmOpenToExamples = function (id) {
+    const hashes = {'stage':'works-shorts','stage-youtube':'works-plots','stage-sites':'works-sites','stage-banners':'works-banners'};
+    const panel = document.getElementById(id);
+    const destination = document.getElementById(hashes[id]);
+    if (!panel || !destination) return;
+    const wasHidden = panel.getAttribute('aria-hidden') === 'true';
+    setPanel(id, true);
+    history.replaceState(null, '', '#' + hashes[id]);
+    window.setTimeout(() => {
+      if (panel.getAttribute('aria-hidden') === 'false') {
+        destination.scrollIntoView({behavior:nativeBehavior(), block:'start'});
+      }
+    }, wasHidden && !reduced.matches ? 740 : 30);
+  };
+
   buttons.forEach(btn => btn.addEventListener('click', () => {
     const alreadyOpen = btn.getAttribute('aria-expanded') === 'true';
     const target = btn.dataset.target;
@@ -434,12 +450,9 @@ footer.portfolio-footer{width:100%;max-width:none;margin:0 auto;text-align:cente
   var behavior=function(){return reduce.matches?'auto':'smooth'};
   document.querySelectorAll('.footer-work-link').forEach(function(link){
     link.addEventListener('click',function(){
-      var id=link.dataset.target;
-      var cover=document.querySelector('.cover-gallery .genre-button[data-target="'+id+'"]');
-      var panel=document.getElementById(id);
-      if(!cover||!panel)return;
-      if(cover.getAttribute('aria-expanded')!=='true')cover.click();
-      else panel.scrollIntoView({behavior:behavior(),block:'start'});
+      if (typeof window.mtmOpenToExamples === 'function') {
+        window.mtmOpenToExamples(link.dataset.target);
+      }
     });
   });
   var top=document.querySelector('.footer-to-top');
