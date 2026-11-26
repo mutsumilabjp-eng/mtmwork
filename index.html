@@ -103,7 +103,7 @@
 @media(prefers-reduced-motion:reduce){.hero-cover img{transition:none}.hero-cover:hover img{transform:none}}
 
 /* Larger banner presentation */
-.banner-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:24px}.banner-grid figure:last-child{grid-column:1/-1}.banner-grid img{height:auto;aspect-ratio:1/1;object-fit:contain;background:var(--surface)}.banner-grid figure:last-child img{aspect-ratio:16/9}.banner-grid figcaption{font-size:13px;padding:12px 15px}@media(max-width:680px){.banner-grid{grid-template-columns:1fr;gap:20px}.banner-grid figure:last-child{grid-column:auto}.banner-grid img{height:auto;aspect-ratio:1/1}.banner-grid figure:last-child img{aspect-ratio:16/9}}
+.banner-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:24px}.banner-grid figure.banner-wide{grid-column:1/-1}.banner-grid img{height:auto;aspect-ratio:1/1;object-fit:contain;background:var(--surface)}.banner-grid figure.banner-wide img{aspect-ratio:16/9}.banner-grid figcaption{font-size:13px;padding:12px 15px}@media(max-width:680px){.banner-grid{grid-template-columns:1fr;gap:20px}.banner-grid figure.banner-wide{grid-column:auto}.banner-grid img{height:auto;aspect-ratio:1/1}.banner-grid figure.banner-wide img{aspect-ratio:16/9}}
 
 /* v9 / 4 cover-gallery: references housing-book editorial composition, actual portfolio assets */
 :root{--paper:#f3f0e8;--ink:#252720}
@@ -508,8 +508,8 @@ main > .stage[aria-hidden="false"] .work{
 <div class="banner-grid">
 <figure><img alt="カフェのSNS画像作例" loading="lazy" src="assets/mtmwork-assets/img-7.jpg"/><figcaption>カフェのSNS投稿画像</figcaption></figure>
 <figure><img alt="情報バナーの作例" loading="lazy" src="assets/mtmwork-assets/banner-nagi.jpg"/><figcaption>朝に見る優先順位</figcaption></figure>
-<figure><img alt="古本と珈琲のレトロ印刷風バナー" loading="lazy" src="assets/mtmwork-assets/banner-retro-bookcoffee.webp"/><figcaption>古本と珈琲｜レトロ印刷風・横長バナー</figcaption></figure>
-<figure><img alt="星図の古書と月・太陽の装飾、深紅のベルベットを描いた幻想的な横長画像" loading="lazy" src="assets/mtmwork-assets/banner-astrology.webp" width="2048" height="682"/><figcaption>占星術の世界観｜AI画像制作・横長ビジュアル</figcaption></figure>
+<figure class="banner-wide"><img alt="古本と珈琲のレトロ印刷風バナー" loading="lazy" src="assets/mtmwork-assets/banner-retro-bookcoffee.webp"/><figcaption>古本と珈琲｜レトロ印刷風・横長バナー</figcaption></figure>
+<figure class="banner-wide"><img style="aspect-ratio:2048/682" alt="星図の古書と月・太陽の装飾、深紅のベルベットを描いた幻想的な横長画像" loading="lazy" src="assets/mtmwork-assets/banner-astrology.webp" width="2048" height="682"/><figcaption>占星術の世界観｜AI画像制作・横長ビジュアル</figcaption></figure>
 </div></section></div></div></section></main><div class="portfolio-footer-container">
 <footer class="footer portfolio-footer" aria-label="サイトフッター">
   <div class="portfolio-footer-head">
