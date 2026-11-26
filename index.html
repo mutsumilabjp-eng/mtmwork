@@ -839,6 +839,10 @@ body.is-hovering-work .dyn-item.is-hovered{
   letter-spacing:.18em;
   text-transform:uppercase;
   color:var(--modal-muted);
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .modal-close{
   appearance:none;
@@ -849,6 +853,8 @@ body.is-hovering-work .dyn-item.is-hovered{
   font-size:11px;
   letter-spacing:.14em;
   text-transform:uppercase;
+  white-space:nowrap;
+  flex-shrink:0;
   cursor:pointer;
   transition:all .2s var(--ease);
 }
@@ -1829,6 +1835,15 @@ body.modal-open .to-top-fab{
       el.style.setProperty('--span', cfg.span);
       el.style.setProperty('--offset', cfg.offset + 'px');
       el.dataset.speed = cfg.speed;
+      VARIANT_CLASSES.forEach(c => el.classList.remove(c));
+      el.classList.add(VARIANT_CLASSES[(i + 1 + presetIndex * 2) % VARIANT_CLASSES.length]);
+      el.style.setProperty('--d', IRREGULAR_DELAYS[(i * 2 + presetIndex) % IRREGULAR_DELAYS.length] + 'ms');
+      if (animate) {
+        el.classList.remove('is-revealed');
+        requestAnimationFrame(() => {
+          setTimeout(() => el.classList.add('is-revealed'), 25);
+        });
+      }
     });
   }
   applyRandomComposition(false);
