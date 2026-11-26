@@ -747,6 +747,31 @@ body.is-hovering-work .dyn-item.is-hovered{
   display:block;
   transition:height .65s var(--ease);
 }
+.graphic-strip.dyn-item{
+  opacity:0;
+  transform:translateY(28px) scale(1.02);
+  clip-path:inset(10% 0 10% 0);
+  filter:blur(10px);
+  transition:
+    height .65s var(--ease),
+    opacity 1.05s var(--ease),
+    transform 1.15s var(--ease),
+    clip-path 1.1s var(--ease),
+    filter 1s var(--ease);
+}
+.graphic-strip.dyn-item:nth-child(1){transition-delay:0ms}
+.graphic-strip.dyn-item:nth-child(2){transition-delay:95ms}
+.graphic-strip.dyn-item:nth-child(3){transition-delay:190ms}
+.graphic-strip.dyn-item:nth-child(4){transition-delay:285ms}
+.graphic-strip.dyn-item.is-revealed{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  clip-path:inset(0 0 0 0);
+  filter:blur(0);
+}
+.graphic-strip.dyn-item.is-revealed:hover{
+  transition-delay:0ms;
+}
 .graphic-strip:hover,
 .graphic-strip:focus-visible{
   height:clamp(280px,52vh,520px);
@@ -1890,8 +1915,8 @@ body.modal-open .to-top-fab{
   if ('IntersectionObserver' in window && !reduced.matches) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.target.classList.contains('film-poster-btn')) {
-          // Replay center bloom every time YouTube Film re-enters the viewport
+        if (entry.target.classList.contains('film-poster-btn') || entry.target.classList.contains('graphic-strip')) {
+          // Replay soft bloom every time YouTube Film or Graphic strips re-enter the viewport
           entry.target.classList.toggle('is-revealed', entry.isIntersecting);
           return;
         }
