@@ -765,6 +765,7 @@ body.is-hovering-work .dyn-item.is-hovered{
 .graphic-strip.dyn-item:nth-child(2){transition-delay:95ms}
 .graphic-strip.dyn-item:nth-child(3){transition-delay:190ms}
 .graphic-strip.dyn-item:nth-child(4){transition-delay:285ms}
+.graphic-strip.dyn-item:nth-child(5){transition-delay:380ms}
 .graphic-strip.dyn-item.is-revealed{
   opacity:1;
   transform:translateY(0) scale(1);
@@ -1246,11 +1247,11 @@ body.modal-open .to-top-fab{
   <div class="gallery-top">
     <div class="shell filter-wrap">
       <div class="filter-serif-row" role="group" aria-label="カテゴリ絞り込み">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All<sup>18</sup></button>
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All<sup>19</sup></button>
         <button class="filter-btn" type="button" data-filter="short" aria-pressed="false">Shorts<sup>10</sup></button>
         <button class="filter-btn" type="button" data-filter="film" aria-pressed="false">Film<sup>01</sup></button>
         <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web<sup>03</sup></button>
-        <button class="filter-btn" type="button" data-filter="graphic" aria-pressed="false">Graphic<sup>04</sup></button>
+        <button class="filter-btn" type="button" data-filter="graphic" aria-pressed="false">Graphic<sup>05</sup></button>
       </div>
     </div>
   </div>
@@ -1455,12 +1456,12 @@ body.modal-open .to-top-fab{
     </div>
   </section>
 
-  <!-- ===== 04. GRAPHIC FULL-BLEED STRIPS (4 WORKS) ===== -->
+  <!-- ===== 04. GRAPHIC FULL-BLEED STRIPS (5 WORKS) ===== -->
   <section class="gallery-band" id="works-banners" data-band="graphic" aria-labelledby="head-graphic">
     <div class="shell">
       <div class="band-head">
         <h2 id="head-graphic" data-kinetic>Graphic</h2>
-        <span>04 Works — Full-Bleed Showcase</span>
+        <span>05 Works — Full-Bleed Showcase</span>
       </div>
     </div>
 
@@ -1494,6 +1495,14 @@ body.modal-open .to-top-fab{
         <div class="graphic-strip-content">
           <span class="graphic-strip-num">04</span>
           <span class="graphic-strip-tag">AI Key Visual / 3:1 ↗</span>
+        </div>
+      </button>
+
+      <button class="graphic-strip dyn-item" type="button" data-modal="graphic-05" data-bg="assets/mtmwork-assets/graphic-celestial-sphere.jpg" data-word="05" aria-label="05 水彩調AIアートビジュアル｜星と藤の天球儀の詳細を見る">
+        <img class="graphic-strip-bg" style="object-position:center 54%" src="assets/mtmwork-assets/graphic-celestial-sphere.jpg" alt="水彩調AIアートビジュアル｜星と藤の天球儀" loading="lazy">
+        <div class="graphic-strip-content">
+          <span class="graphic-strip-num">05</span>
+          <span class="graphic-strip-tag">Watercolor AI Art / 9:16 ↗</span>
         </div>
       </button>
     </div>
@@ -1790,6 +1799,17 @@ body.modal-open .to-top-fab{
         '抽象的なイメージや言葉にならない空気感を、そのまま1枚のビジュアルへ',
         '3:1の超横長フォーマットでも視線が散らない、光と影のレイアウト調整',
         'LP背景・YouTubeヘッダー・ブランドキービジュアルまで一貫トーンで制作'
+      ]
+    },
+    'graphic-05': {
+      type: 'graphic', kicker: 'GRAPHIC 05 / WATERCOLOR AI ART', title: '水彩調AIアートビジュアル｜星と藤の天球儀',
+      img: 'assets/mtmwork-assets/graphic-celestial-sphere.jpg',
+      specs: [{ k: 'MEDIA', v: 'Key Visual / SNS' }, { k: 'RATIO', v: '9 : 16' }, { k: 'STYLE', v: 'Watercolor AI' }],
+      desc: '藤の花が揺れる静かなアーチ窓の向こうで、星雲を閉じ込めた天球儀が淡くにじむように光を灯す。最も得意とする水彩調のやわらかな筆致と透明感を軸に、占い・物語・ファンタジー系アカウントの象徴となる世界観をAI生成と緻密な構図ディレクションで描き出した1枚です。',
+      points: [
+        '一番得意とする水彩調のにじみ・紙の余韻・光の透け感までコントロールした表現',
+        'スマホ画面いっぱいに広がる9:16比率で、視線が中央の天球儀へ吸い込まれる構図設計',
+        'ショート動画の背景・プロフィール世界観・サムネイルまで一貫トーンで展開可能'
       ]
     }
   };
