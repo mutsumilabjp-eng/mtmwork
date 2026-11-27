@@ -571,11 +571,12 @@ body.is-hovering-work .dyn-item.is-hovered{
   line-height:1.4;
 }
 
-/* ===== 02. LONG FILM (Inner Soft Bloom Reveal - Cult Menu Inspired) ===== */
+/* ===== 02. LONG FILM (Full-Bleed Inner Soft Bloom Reveal) ===== */
 .film-frame-outer{
-  padding:clamp(14px,2.2vw,28px);
-  border:1px solid var(--rule);
-  background:var(--surface);
+  width:100%;
+  padding:0;
+  border:0;
+  background:#09090b;
   overflow:hidden;
 }
 .film-poster-btn{
@@ -584,8 +585,7 @@ body.is-hovering-work .dyn-item.is-hovered{
   border:0;
   padding:0;
   width:100%;
-  aspect-ratio:16/9;
-  max-height:76vh;
+  height:clamp(320px,68vh,760px);
   background:#09090b;
   overflow:hidden;
   cursor:pointer;
@@ -1387,23 +1387,23 @@ body.modal-open .to-top-fab{
     </div>
   </section>
 
-  <!-- ===== 02. YOUTUBE LONG FILM (1 WORK) ===== -->
+  <!-- ===== 02. YOUTUBE LONG FILM (1 WORK - FULL-BLEED) ===== -->
   <section class="gallery-band" id="works-plots" data-band="film" aria-labelledby="head-film">
     <div class="shell">
       <div class="band-head">
         <h2 id="head-film" data-kinetic>YouTube Film</h2>
         <span>13:27 — Full Story &amp; 10-Chapter Script</span>
       </div>
+    </div>
 
-      <div class="film-frame-outer">
-        <button class="film-poster-btn dyn-item" type="button" data-modal="film-72" data-bg="assets/mtmwork-assets/akari-72-cover.jpg" data-word="YOUTUBE FILM" aria-label="72歳の恋を再生・台本を見る">
-          <img src="assets/mtmwork-assets/akari-72-cover.jpg" alt="72歳の恋" loading="lazy">
-          <div class="film-overlay">
-            <span class="film-overlay-sub">YouTube Long Film — 13:27</span>
-            <span class="film-play-pill">▶ Watch &amp; Script</span>
-          </div>
-        </button>
-      </div>
+    <div class="film-frame-outer">
+      <button class="film-poster-btn dyn-item" type="button" data-modal="film-72" data-bg="assets/mtmwork-assets/akari-72-cover.jpg" data-word="YOUTUBE FILM" aria-label="72歳の恋を再生・台本を見る">
+        <img src="assets/mtmwork-assets/akari-72-cover.jpg" alt="72歳の恋" loading="lazy">
+        <div class="film-overlay">
+          <span class="film-overlay-sub">YouTube Long Film — 13:27</span>
+          <span class="film-play-pill">▶ Watch &amp; Script</span>
+        </div>
+      </button>
     </div>
   </section>
 
