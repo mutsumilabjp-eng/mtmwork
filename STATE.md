@@ -30,3 +30,4 @@
 
 - Web / LP に4作品目「飲食店サイト｜土鍋ごはん ゆげ（架空）」を追加。サイト本体は `works/yuge/`（noindex）。制作元は `クライアントワーク/portfolio-works/yuge/site/`（更新したらここへ rsync で写す）。
 - カード画像 `assets/mtmwork-assets/yuge-wide.jpg`（1440x900@2x）。WEB_PRESETS を4枚用（7:5／5:7の交互）に変更。件数表示を 04 Works に更新。
+- 同日追記: ゆげをWeb/LPの先頭へ移動し、詳細の番号をWEB / LP 01〜04に振り直し。見出し下の余白を広げ、視差で動くカードが見出しに触れないよう修正。
