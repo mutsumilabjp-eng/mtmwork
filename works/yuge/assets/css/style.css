@@ -280,7 +280,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.5; }
 @media (max-width: 640px) { .contrast__grid { grid-template-columns: 1fr; } }
 
 /* 3. 炊飯(見せ場1): 画面いっぱいのタイムラプス */
-.cook { position: relative; height: 520svh; background: var(--c-night); color: var(--c-night-ink); }
+.cook { position: relative; height: 680svh; background: var(--c-night); color: var(--c-night-ink); }
 .cook__sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .cook__frames { position: absolute; inset: 0; transform-origin: 50% 58%; will-change: transform; }
 .cook__frames img, .cook__video {
@@ -332,7 +332,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.5; }
 .cook__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(239, 228, 212, .12); }
 .cook__bar span { display: block; height: 100%; width: 100%; background: #E3A065; transform-origin: left; transform: scaleX(0); }
 @media (max-width: 900px) {
-  .cook { height: 560svh; }
+  .cook { height: 720svh; }
   .cook__frames img, .cook__video { object-position: 50% 55%; }
   .cook__title { top: 76px; font-size: 20px; }
   .cook__clock { width: 112px; bottom: auto; top: 76px; left: auto; right: var(--pad-x); }
@@ -357,7 +357,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.5; }
 .is-motion .story__text .ch.is-on { opacity: 1; }
 
 /* 5. 献立(見せ場2) */
-.menu { position: relative; height: 640svh; background: var(--c-night); color: var(--c-night-ink); }
+.menu { position: relative; height: 980svh; background: var(--c-night); color: var(--c-night-ink); }
 .menu__sticky {
   position: sticky; top: 0; height: 100svh; overflow: hidden;
   display: grid; grid-template-columns: 1fr minmax(260px, 26vw); grid-template-rows: auto auto 1fr auto;

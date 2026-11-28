@@ -655,7 +655,7 @@
       if (!inView(sec)) return;
       var p = progressOf(sec);
       var target = clamp((p - P0) / (P1 - P0), 0, 1) * (n - 1);
-      cur = lerp(cur, target, 0.07);
+      cur = lerp(cur, target, 0.05); // ホイールで一気に回しても、札はゆっくり追う
       if (Math.abs(cur - target) < 0.001) cur = target;
       setFront(clamp(Math.round(cur), 0, n - 1));
       layout();
