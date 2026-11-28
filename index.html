@@ -384,7 +384,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{o
   align-items:baseline;
   justify-content:space-between;
   gap:16px;
-  margin-bottom:clamp(28px,4vw,56px);
+  margin-bottom:clamp(56px,7vw,104px); /* カードは視差で最大約36px上へ動くため、その分の余白を確保 */
+  position:relative;
+  z-index:2;
 }
 .band-head h2{
   margin:0;
@@ -1202,7 +1204,7 @@ body.modal-open .to-top-fab{
   .filter-serif-row::-webkit-scrollbar{display:none}
   .filter-btn{font-size:clamp(21px,5.8vw,26px);flex-shrink:0}
   .filter-btn sup{font-size:9px}
-  .band-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:24px}
+  .band-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:40px}
   .band-head h2{font-size:clamp(38px,11vw,52px)}
   .eight-row{grid-template-columns:1fr;gap:6px}
   .modal-specs{grid-template-columns:1fr;gap:8px}
