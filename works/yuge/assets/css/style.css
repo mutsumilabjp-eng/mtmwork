@@ -249,7 +249,15 @@ h1, h2, h3 { font-weight: 400; line-height: 1.5; }
 }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; align-content: start; padding-top: 88px; gap: 12px; }
-  .hero__copy { order: 2; justify-self: center; margin-top: 8px; }
+  .hero__copy { order: 2; justify-self: stretch; margin-top: 8px; grid-template-columns: 1fr auto; position: relative; z-index: 4; }
+  .hero__title { transform: rotate(-1.5deg); justify-self: end; }
+  /* 写真がゆっくり残る間、説明文は和紙に乗って写真の上へすべり込む(上端はぼかす) */
+  .hero__copy::before {
+    content: ""; position: absolute; inset: -56px calc(var(--pad-x) * -1) -40px; z-index: -1;
+    background: var(--washi) var(--c-paper); background-size: 512px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 56px);
+    mask-image: linear-gradient(to bottom, transparent, #000 56px);
+  }
   .hero__info { max-width: 300px; }
   .hero__photo { order: 1; width: 100%; justify-self: center; aspect-ratio: 1.05; }
   .hero__title { font-size: clamp(24px, 4.6vw, 32px); }
@@ -513,6 +521,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.5; }
 
 @media (max-width: 600px) {
   .hero__copy { gap: 0 18px; width: 100%; }
+  .hero__title { margin-right: 2px; }
   .hero__lead { font-size: 13px; line-height: 2; }
   .hero__info { min-width: 0; font-size: 12px; }
   .hero__info dt { min-width: 5.5em; }

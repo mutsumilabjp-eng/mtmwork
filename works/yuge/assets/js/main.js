@@ -352,9 +352,13 @@
     var hero = document.querySelector(".hero"), fig = document.querySelector(".hero__photo");
     if (!hero || STATIC) return;
     var layer = makeSteam(hero, "inset:0;width:100%;height:100%;z-index:3", { max: 90, alpha: 0.11 });
+    var mobile = window.matchMedia("(max-width: 900px)");
     tickers.push(function () {
       if (!document.body.classList.contains("is-open") || !inView(hero)) return;
-      var b = fig.getBoundingClientRect();
+      // 写真はスクロールよりゆっくり動かし、長く画面に残す(スマホは半分の速さ)
+      var svg = fig.querySelector(".blob-svg");
+      if (svg) svg.style.transform = "translate3d(0," + (window.scrollY * (mobile.matches ? 0.5 : 0.22)).toFixed(1) + "px,0)";
+      var b = (svg || fig).getBoundingClientRect();
       var pt = coverPoint(b, 1536, 1024, 0.61, 0.5, 0.5, 0.5, Math.max(b.width, b.height) * 0.18);
       layer.tick([{ x: pt.x, y: pt.y, spread: 1536 * pt.scale * 0.13, rate: 0.7 }]);
     });
