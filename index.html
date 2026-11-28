@@ -1408,12 +1408,12 @@ body.modal-open .to-top-fab{
     </div>
   </section>
 
-  <!-- ===== 03. WEB / LP ASYMMETRIC GALLERY (3 WORKS) ===== -->
+  <!-- ===== 03. WEB / LP ASYMMETRIC GALLERY (4 WORKS) ===== -->
   <section class="gallery-band" id="works-sites" data-band="web" aria-labelledby="head-web">
     <div class="shell">
       <div class="band-head">
         <h2 id="head-web" data-kinetic>Web / LP</h2>
-        <span>03 Works</span>
+        <span>04 Works</span>
       </div>
 
       <div class="web-stage" id="web-stage">
@@ -1449,6 +1449,17 @@ body.modal-open .to-top-fab{
             <span class="web-card-title">転職情報サイト</span>
             <div class="web-card-actions">
               <a class="web-visit-link" href="https://sato-job.app1008.workers.dev/" target="_blank" rel="noopener noreferrer">Visit ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="web-card dyn-item" data-bg="assets/mtmwork-assets/yuge-wide.jpg" data-word="飲食店サイト">
+          <button class="web-frame-link" type="button" data-modal="web-05" aria-label="飲食店サイトの詳細を見る">
+            <img src="assets/mtmwork-assets/yuge-wide.jpg" alt="土鍋ごはん ゆげ（架空の飲食店サイト）" loading="lazy">
+          </button>
+          <div class="web-card-bar">
+            <span class="web-card-title">飲食店サイト</span>
+            <div class="web-card-actions">
+              <a class="web-visit-link" href="works/yuge/" target="_blank" rel="noopener noreferrer">Visit ↗</a>
             </div>
           </div>
         </article>
@@ -1757,6 +1768,18 @@ body.modal-open .to-top-fab{
       ],
       link: { href: 'https://sato-job.app1008.workers.dev/', label: 'LPを見る ↗' }
     },
+    'web-05': {
+      type: 'web', kicker: 'WEB / LP 04 / CONCEPT', title: '飲食店サイト｜土鍋ごはん ゆげ（架空）',
+      img: 'assets/mtmwork-assets/yuge-wide.jpg',
+      specs: [{ k: 'TYPE', v: 'Concept Site' }, { k: 'GOAL', v: '来店予約' }, { k: 'SCOPE', v: 'Copy / Motion / Build' }],
+      desc: '『炊けるまで、二十分。』——コンビニの袋を提げて帰る夜に、蓋がことことと鳴る音と、眼鏡を白く曇らせる湯気を届ける、架空の土鍋ごはん店のサイトです。スクロールがそのまま炊飯の二十分になり、指先を動かせば湯気がゆらぐ。急がせない店の時間を、読む手の動きで味わえるように設計しました。',
+      points: [
+        'スクロールを炊飯の二十分に見立てた、全画面のタイムラプス',
+        '和紙のようにちぎった写真の縁と、指先で吹ける湯気',
+        '店主の物語から予約まで、急がせない温度で一貫させた設計'
+      ],
+      link: { href: 'works/yuge/', label: 'サイトを見る ↗' }
+    },
     'graphic-01': {
       type: 'graphic', kicker: 'GRAPHIC 01 / BASIC SNS BANNER', title: 'カフェのSNS投稿画像',
       img: 'assets/mtmwork-assets/img-7.jpg',
@@ -1837,8 +1860,8 @@ body.modal-open .to-top-fab{
     ]
   ];
   const WEB_PRESETS = [
-    [{ span: 7, offset: 0, speed: 0.03 }, { span: 5, offset: 72, speed: -0.04 }, { span: 7, offset: 12, speed: 0.03 }],
-    [{ span: 5, offset: 64, speed: -0.04 }, { span: 7, offset: 0, speed: 0.03 }, { span: 8, offset: 12, speed: -0.03 }]
+    [{ span: 7, offset: 0, speed: 0.03 }, { span: 5, offset: 72, speed: -0.04 }, { span: 5, offset: 40, speed: -0.03 }, { span: 7, offset: 0, speed: 0.03 }],
+    [{ span: 5, offset: 64, speed: -0.04 }, { span: 7, offset: 0, speed: 0.03 }, { span: 7, offset: 0, speed: 0.03 }, { span: 5, offset: 56, speed: -0.04 }]
   ];
   const GRAPHIC_PRESETS = [
     [{ span: 5, offset: 0, speed: 0.03 }, { span: 6, offset: 74, speed: -0.04 }, { span: 12, offset: 16, speed: 0.02 }, { span: 10, offset: 24, speed: -0.02 }],

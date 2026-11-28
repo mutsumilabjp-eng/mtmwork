@@ -25,3 +25,8 @@
 - 同日追記（デザイン全面刷新・公開）: The Selora Miura / Cult Holdings Co. / Locomotive を参考に、`index.html` をヘッダーレス・純白ベースのビジュアル主役ポートフォリオLPへ全面刷新し、`origin/main` へ公開。下端が純白へ溶け込む白ベースキービジュアル `assets/mtmwork-assets/hero-visual-white-2026.jpg` を配置し、`MTMwork` ロゴは左右合体モーション、各カテゴリ見出しは1文字キネティック演出＋スマホ折り返し防止対応。ショート動画10本はランダム非対称配置＋5種変則出現＋ホバー全画面バックドロップ＋無音プレビュー＋1行ジャンルラベル。YouTube長編「72歳の恋」は外枠内側からの毎回中央ふわっと展開（blob遅延再生＋全10章台本）。Web/LPはPC横長スクショへ統一しサムネクリックで詳細モーダル表示。Graphic 4点は継ぎ目なし全幅4段ストリップ（番号＋英字タグ・時差ふわっと出現）。詳細モーダルを白すりガラス＋SPEC 3項目＋情景表現の制作意図＋制作の着眼点3点へ刷新。メニュー下スクロールで下部ピルナビと右下進捗リングTOPボタンが単一スプリング曲線で同時出現。バックアップは `AI_Temp/mtmwork-index-backup-20261126.html`。
 - 2026-11-27: Web / LP から「飲食業界向け転職情報サイト」を削除し、Web 3件・全18作品へ更新（連番・件数表示・3件用非対称レイアウトを調整）。`origin/main` へ公開済み。
 - 同日追記: YouTube Film サムネを全幅フルブリード化し、Graphic 05 として縦長AIアートビジュアル `assets/mtmwork-assets/graphic-celestial-sphere.jpg`（「星と藤の天球儀」）を追加（Graphic 5件・全19作品）。
+
+## 2026-11-28 飲食店サイト（架空）を追加
+
+- Web / LP に4作品目「飲食店サイト｜土鍋ごはん ゆげ（架空）」を追加。サイト本体は `works/yuge/`（noindex）。制作元は `クライアントワーク/portfolio-works/yuge/site/`（更新したらここへ rsync で写す）。
+- カード画像 `assets/mtmwork-assets/yuge-wide.jpg`（1440x900@2x）。WEB_PRESETS を4枚用（7:5／5:7の交互）に変更。件数表示を 04 Works に更新。

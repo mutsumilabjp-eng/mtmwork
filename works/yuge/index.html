@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>土鍋ごはん ゆげ | 炊けるまで、二十分。（架空の店舗）</title>
+  <meta name="description" content="夜だけ開く、土鍋ごはんの店。ごはんは注文を受けてから、一人に一つずつ土鍋で炊きます。炊きあがりまで二十分。※ポートフォリオ用の架空の店舗です。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="土鍋ごはん ゆげ | 炊けるまで、二十分。">
+  <meta property="og:description" content="夜だけ開く、土鍋ごはんの店。一人に一つずつ、注文を受けてから炊きます。（架空の店舗）">
+  <meta property="og:url" content="https://mtmwork.app1008.workers.dev/works/yuge/">
+  <meta property="og:image" content="https://mtmwork.app1008.workers.dev/works/yuge/assets/img/common/ogp.jpg">
+  <meta property="og:site_name" content="土鍋ごはん ゆげ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4ECE1">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://mtmwork.app1008.workers.dev/works/yuge/">
+  <link rel="icon" href="assets/img/common/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/common/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,100&family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* モーション方針: 全員フル演出。reduced-motion環境で「停止」を押した人だけ静的表示 */
+    (function () {
+      var off = false;
+      try { off = sessionStorage.getItem('yuge-motion') === 'off'; } catch (e) {}
+      var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.classList.add(reduced && off ? 'is-static' : 'is-motion');
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ローディング: 蓋の穴から湯気が一筋 → ロゴ -->
+  <div class="loader" aria-hidden="true">
+    <svg class="loader__svg" viewBox="0 0 200 200">
+      <path class="loader__steam" d="M108 112 C 96 96, 122 84, 108 66 C 96 50, 120 40, 106 22" />
+      <path class="loader__lid" d="M52 150 C 62 118, 138 118, 148 150 Z" />
+      <ellipse class="loader__knob" cx="100" cy="122" rx="10" ry="5" />
+    </svg>
+    <img class="loader__logo" src="assets/img/logo.png" width="311" height="180" alt="">
+  </div>
+
+  <!-- 縁を和紙のようにちぎる: 形(アルファ)だけをノイズでずらし、中身(写真・文字)は歪めない -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="edge" x="-4%" y="-4%" width="108%" height="108%">
+      <feImage href="assets/img/noise.png" preserveAspectRatio="none" x="0" y="0" width="160" height="160" result="n0"/>
+      <feTile in="n0" result="n"/>
+      <feDisplacementMap in="SourceAlpha" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in"/>
+    </filter>
+  </svg>
+
+  <header class="site-header">
+    <a class="site-header__logo" href="#top"><img class="logo logo--ink" src="assets/img/logo.png" width="311" height="180" alt="土鍋ごはん ゆげ（トップへ）"><img class="logo logo--light" src="assets/img/logo-light.png" width="311" height="180" alt=""></a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="メニューを開く" aria-controls="global-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
+      <ul>
+        <li><a href="#cook">炊き方</a></li>
+        <li><a href="#story">店主の話</a></li>
+        <li><a href="#menu">献立</a></li>
+        <li><a href="#seats">席</a></li>
+        <li><a class="global-nav__cta" href="#reserve">予約</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main id="top">
+
+    <!-- 1. ヒーロー -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line">炊けるまで、二十分。</span>
+          <span class="hero__line">その間に、今日が終わる。</span>
+        </h1>
+        <p class="hero__lead">温めただけのごはんを、<br>立ったまま食べる夜に。<br><br>夜だけ開く、<br>土鍋ごはんの店です。<br>注文を受けてから、<br>一人に一つずつ炊きます。</p>
+        <dl class="hero__info">
+          <div><dt>開店</dt><dd>18:00 – 23:30</dd></div>
+          <div><dt>炊ける最終</dt><dd>22:00 入店まで</dd></div>
+        </dl>
+      </div>
+      <figure class="hero__photo" data-blob="blob-hero">
+        <img src="assets/img/hero_donabe.webp" width="1536" height="1024" alt="白木のカウンターに置かれた、炊きあがったばかりの黒い土鍋。蓋は横に置かれ、湯気が立っている。" fetchpriority="high">
+      </figure>
+      <p class="hero__hint" aria-hidden="true"><span>湯気を、</span><span>ふーっと。</span></p>
+      <p class="hero__scroll" aria-hidden="true">scroll — 20:00</p>
+    </section>
+
+    <div class="wave" data-wave data-fill="paper2" aria-hidden="true"></div>
+
+    <!-- 2. 前と今 -->
+    <section class="contrast" aria-labelledby="contrast-title">
+      <h2 class="contrast__title js-reveal" id="contrast-title">「ピッ」と、<br class="sp">「ことこと」のあいだ。</h2>
+      <div class="contrast__grid">
+        <div class="contrast__item contrast__item--before js-reveal">
+          <p class="contrast__sound">ピッ</p>
+          <p>レンジで三十秒。<br>立ったまま三分で食べ終わる。<br>味は、あまり覚えていない。</p>
+        </div>
+        <div class="contrast__item contrast__item--after js-reveal" data-delay="2">
+          <p class="contrast__sound">ことこと</p>
+          <p>土鍋で二十分。<br>蓋が鳴るのを、座って待つ。<br>最初のひと口が、熱い。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave" data-wave data-fill="night" data-bg="paper2" aria-hidden="true"></div>
+
+    <!-- 3. 見せ場1: スクロールが炊飯の20分になる(画面いっぱいのタイムラプス) -->
+    <section class="cook" id="cook" aria-labelledby="cook-title">
+      <div class="cook__sticky">
+        <div class="cook__frames" data-frames aria-hidden="true">
+          <img data-frame data-at="0" src="assets/img/cook_01_start.webp" width="1536" height="1024" alt="">
+          <img data-frame data-at="7" src="assets/img/cook_02_boil.webp" width="1536" height="1024" alt="" loading="lazy">
+          <img data-frame data-at="13" src="assets/img/cook_03_low.webp" width="1536" height="1024" alt="" loading="lazy">
+          <img data-frame data-at="17" src="assets/img/cook_04_off.webp" width="1536" height="1024" alt="" loading="lazy">
+          <img data-frame data-at="19" src="assets/img/cook_045_lift.webp" width="1536" height="1024" alt="" loading="lazy">
+          <img data-frame data-at="20" src="assets/img/cook_05_open.webp" width="1536" height="1024" alt="" loading="lazy">
+          <!-- Flowの動画ができたら data-src="assets/video/timelapse.mp4" を入れると、写真の代わりに動画をスクロールで再生する -->
+          <video class="cook__video" data-video data-src="" muted playsinline preload="auto"></video>
+        </div>
+        <p class="visually-hidden">土鍋で炊いている20分間を、スクロールに合わせて早送りで見せます。火をつけてから蓋を開けるまで、湯気と火の強さが変わっていきます。</p>
+        <div class="cook__shade" aria-hidden="true"></div>
+
+        <h2 class="cook__title" id="cook-title"><span class="en">20 minutes, time-lapse</span>二十分の、炊き方。</h2>
+
+        <div class="cook__clock">
+          <svg class="cook__dial" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="cook__dial-bg"/>
+            <circle cx="60" cy="60" r="52" class="cook__dial-fg" pathLength="100"/>
+          </svg>
+          <p class="cook__time"><span data-min>00</span>:<span data-sec>00</span></p>
+          <p class="cook__heat" data-heat>弱火</p>
+        </div>
+
+        <ol class="cook__stages">
+          <li data-stage="0"><span class="t">0分</span><span class="v">はじめは弱火</span><span class="c">まだ、静か。<br>お米が水を吸っています。</span></li>
+          <li data-stage="1"><span class="t">5分</span><span class="v">強火にする</span><span class="c">ことこと、<br>蓋が鳴りはじめる。</span></li>
+          <li data-stage="2"><span class="t">12分</span><span class="v">弱火に戻す</span><span class="c">湯気が細くなったら、<br>あと四分。</span></li>
+          <li data-stage="3"><span class="t">16分</span><span class="v">火を止める</span><span class="c">ぱちぱち、と<br>底でおこげが育つ音。</span></li>
+          <li data-stage="4"><span class="t">20分</span><span class="v">蓋を開ける</span><span class="c">炊けました。<br>眼鏡が、白く曇ります。</span></li>
+        </ol>
+
+        <p class="cook__say" data-say aria-hidden="true"></p>
+        <div class="cook__bar" aria-hidden="true"><span data-bar></span></div>
+      </div>
+    </section>
+
+    <div class="wave wave--flip" data-wave data-fill="night" aria-hidden="true"></div>
+
+    <!-- 4. 店主の話(スクロールで1文字ずつ灯る) -->
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="story__sticky">
+        <h2 class="story__title" id="story-title"><span class="en">from the owner</span>店主の話</h2>
+        <p class="story__text" data-illuminate>会社員だったころ、<br>終電で帰る夜が続きました。<br>駅のホームで、おにぎりを<br>立ったまま食べた。<br>味は、覚えていません。<br>ある晩、実家の土鍋の湯気を<br>思い出しました。<br>蓋を開けると、眼鏡が白く曇る。<br>あの数秒だけは、<br>何も考えなくてよかった。<br>だから私は、<br>急がせない店にしました。</p>
+      </div>
+    </section>
+
+    <div class="wave" data-wave data-fill="night" aria-hidden="true"></div>
+
+    <!-- 5. 見せ場2: 献立が扇状に重なり、1枚ずつめくれる -->
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="menu__sticky">
+        <h2 class="menu__title" id="menu-title"><span class="en">tonight's menu</span>今夜の献立</h2>
+        <p class="menu__note">土鍋ごはんは一人前。お茶碗に、ちょうど二杯分です。</p>
+
+        <div class="menu__stage" data-deck tabindex="0" aria-label="献立のカード。スクロールかドラッグ、または左右キーでめくれます。">
+          <article class="card" data-name="鯛めし" data-price="1,800" data-desc="焼いた鯛を一切れのせて炊きます。木の芽は、蓋を開けてから。">
+            <img src="assets/img/menu_taimeshi.webp" width="1024" height="1280" alt="土鍋の中の鯛めし。焼いた鯛の切り身と木の芽。" loading="lazy">
+          </article>
+          <article class="card" data-name="きのこの炊き込み" data-price="1,400" data-desc="舞茸としめじ。おこげに、いちばん香りが残ります。">
+            <img src="assets/img/menu_kinoko.webp" width="1024" height="1280" alt="舞茸としめじの炊き込みごはん。" loading="lazy">
+          </article>
+          <article class="card" data-name="鮭といくら" data-price="2,200" data-desc="炊きあがってから、いくらを目の前でのせます。">
+            <img src="assets/img/menu_sake_ikura.webp" width="1024" height="1280" alt="ほぐした鮭といくらをのせた土鍋ごはん。" loading="lazy">
+          </article>
+          <article class="card" data-name="豚汁" data-price="600" data-desc="根菜は前の晩から。ごはんが炊けるまでの、一杯目に。">
+            <img src="assets/img/menu_tonjiru.webp" width="1024" height="1280" alt="黒い漆の椀に入った豚汁。" loading="lazy">
+          </article>
+          <article class="card" data-name="だし巻き" data-price="750" data-desc="一本ずつ巻きます。待ち時間の、ちょうど半分で出ます。">
+            <img src="assets/img/menu_dashimaki.webp" width="1024" height="1280" alt="白い長皿のだし巻き卵と大根おろし。" loading="lazy">
+          </article>
+          <article class="card" data-name="ぬか漬け" data-price="450" data-desc="きゅうり、かぶ、人参。ぬか床は、開店の年から同じです。">
+            <img src="assets/img/menu_nukazuke.webp" width="1024" height="1280" alt="小皿に盛ったきゅうり、かぶ、人参のぬか漬け。" loading="lazy">
+          </article>
+          <article class="card" data-name="さわらの西京焼き" data-price="1,300" data-desc="焼き目は強めに。ごはんを、もう一口すすめる味です。">
+            <img src="assets/img/menu_yakizakana.webp" width="1024" height="1280" alt="焼き目のついたさわらの西京焼きと、はじかみ。" loading="lazy">
+          </article>
+        </div>
+
+        <div class="menu__caption" aria-live="polite">
+          <p class="menu__count"><span data-idx>01</span> / 07</p>
+          <h3 class="menu__name" data-cap-name>鯛めし</h3>
+          <p class="menu__price"><span data-cap-price>1,800</span><small>円</small></p>
+          <p class="menu__desc" data-cap-desc>焼いた鯛を一切れのせて炊きます。木の芽は、蓋を開けてから。</p>
+        </div>
+        <div class="menu__nav">
+          <button type="button" data-deck-prev aria-label="前の献立">←</button>
+          <button type="button" data-deck-next aria-label="次の献立">→</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave wave--flip" data-wave data-fill="night" aria-hidden="true"></div>
+
+    <!-- 6. 席と過ごし方 -->
+    <section class="seats" id="seats" aria-labelledby="seats-title">
+      <h2 class="seats__title js-reveal" id="seats-title"><span class="en">how to spend 20 minutes</span>待つ時間の、過ごし方。</h2>
+      <div class="seat seat--1 seat--r">
+        <figure class="seat__photo" data-blob="blob-a" data-iw="1536" data-ih="1024" data-steam="0.86,0.6,0.012,0.12"><img src="assets/img/counter_night.webp" width="1536" height="1024" alt="夜の店内。白木のカウンター6席と、奥のガス台に並ぶ土鍋。" loading="lazy"></figure>
+        <div class="seat__text js-reveal">
+          <p class="seat__no">01</p>
+          <h3>カウンターは六席。</h3>
+          <p>一人で来る人の肘の幅で、作りました。<br>隣と目が合わない向きに、湯呑みを置きます。</p>
+        </div>
+      </div>
+      <div class="seat seat--2 seat--l">
+        <figure class="seat__photo" data-blob="blob-b" data-iw="1024" data-ih="1536" data-steam="0.42,0.62,0.12,0.5"><img src="assets/img/lid_steam.webp" width="1024" height="1536" alt="土鍋の蓋を持ち上げた瞬間、白い湯気が大きく立ちのぼる。" loading="lazy"></figure>
+        <div class="seat__text js-reveal">
+          <p class="seat__no">02</p>
+          <h3>蓋を開けるのは、あなたです。</h3>
+          <p>湯気で眼鏡が曇っても、<br>この店では誰も見ていません。</p>
+        </div>
+      </div>
+      <div class="seat seat--3 seat--r">
+        <figure class="seat__photo" data-blob="blob-c" data-iw="1024" data-ih="1024" data-steam="0.55,0.42,0.12,0.35"><img src="assets/img/okoge.webp" width="1024" height="1024" alt="しゃもじで土鍋の底からすくった、きつね色のおこげ。" loading="lazy"></figure>
+        <div class="seat__text js-reveal">
+          <p class="seat__no">03</p>
+          <h3>最後は、底から。</h3>
+          <p>しゃもじを鍋肌に沿わせて、ひとすくい。<br>三ミリのおこげが、いちばん香ります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 予約 -->
+    <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+      <div class="reserve__inner">
+        <h2 class="reserve__title js-reveal" id="reserve-title">22時までに入れば、<br>炊けます。</h2>
+        <p class="reserve__lead js-reveal" data-delay="1">一人でも、二人でも。<br>席だけ取っておきます。<br>土鍋は、座ってから火にかけます。</p>
+        <form class="reserve__form js-reserve-form js-reveal" data-delay="2" novalidate>
+          <div class="form__field">
+            <label for="r-date">日にち<span class="required">必須</span></label>
+            <input id="r-date" name="date" type="date" required aria-describedby="r-date-err">
+            <p class="form__error" id="r-date-err" data-error-for="r-date"></p>
+          </div>
+          <div class="form__field">
+            <label for="r-time">入店の時刻<span class="required">必須</span></label>
+            <select id="r-time" name="time" required aria-describedby="r-time-err">
+              <option value="">選んでください</option>
+              <option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option>
+              <option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option>
+            </select>
+            <p class="form__error" id="r-time-err" data-error-for="r-time"></p>
+          </div>
+          <div class="form__field">
+            <label for="r-num">人数</label>
+            <select id="r-num" name="num"><option>1名</option><option>2名</option></select>
+          </div>
+          <div class="form__field">
+            <label for="r-name">お名前<span class="required">必須</span></label>
+            <input id="r-name" name="name" type="text" autocomplete="name" required aria-describedby="r-name-err">
+            <p class="form__error" id="r-name-err" data-error-for="r-name"></p>
+          </div>
+          <div class="form__hp" aria-hidden="true"><label>空欄のまま<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="button" type="submit">今夜の席を予約する</button>
+          <p class="reserve__done" role="status" hidden>ありがとうございます。<br>ここは架空の店なので、予約は送信されていません。</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__logo"><img src="assets/img/logo.png" width="311" height="180" alt="土鍋ごはん ゆげ" loading="lazy"></p>
+    <p>土鍋ごはん ゆげ ／ 東京・谷中の路地 ／ 18:00 – 23:30（定休 月・火）</p>
+    <p class="site-footer__note">※ポートフォリオ作品として制作した架空の店舗です。店名・住所・献立・写真（AI生成）は実在しません。</p>
+    <p><small>&copy; 2026 yuge (fictional)</small></p>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+  <button class="motion-stop" type="button">アニメーションを停止する</button>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
