@@ -320,7 +320,9 @@
           p.vx *= 0.985; p.vy = p.vy * 0.985 - 0.004;
           p.x += p.vx; p.y += p.vy;
           var sz = p.size * (1 + t * 3) * SCALE;
-          var fade = Math.sin(t * Math.PI);
+          // rise: 出どころで一番濃く、昇るほど薄く(一本の湯気の柱)。通常: 途中で一番濃い
+          var fade = opt.rise ? Math.pow(1 - t, 1.4) * Math.min(1, t * 10) : Math.sin(t * Math.PI);
+          if (opt.rise) fade = Math.sqrt(fade);
           if (opt.shade) {
             ctx.globalAlpha = fade * fade * ALPHA * p.a * 0.12;
             ctx.drawImage(shadeSprite, p.x - sz * 0.6, p.y - sz * 0.6, sz * 1.2, sz * 1.2);
@@ -369,11 +371,12 @@
     var foot = document.querySelector(".site-footer"), logo = document.querySelector(".site-footer__logo img");
     if (!foot || !logo || STATIC) return;
     foot.style.position = "relative";
-    var layer = makeSteam(foot, "left:0;top:-160px;width:100%;height:calc(100% + 160px);z-index:1", { max: 50, alpha: 0.6, shade: true, scale: 0.45 });
+    // 夜の地に、ロゴの「u」から白い湯気が立ちのぼる(吹ける)
+    var layer = makeSteam(foot, "left:0;top:0;width:100%;height:100%;z-index:1", { max: 90, alpha: 0.12, scale: 0.4, rise: true });
     tickers.push(function () {
       if (!inView(foot)) return;
       var b = logo.getBoundingClientRect();
-      layer.tick([{ x: b.left + b.width * 0.37, y: b.top + b.height * 0.08, spread: 3, rate: 0.18 }]);
+      layer.tick([{ x: b.left + b.width * 0.37, y: b.top + b.height * 0.05, spread: 2, rate: 0.45 }]);
     });
   }
 
@@ -632,13 +635,13 @@
           var e = clamp(-d, 0, 1);
           var dr = drift[i];
           tr = "translate3d(" + (dr * e * unit * 0.03).toFixed(1) + "px," + (-e * vh * 0.16).toFixed(1) + "px," + (e * 60).toFixed(1) + "px) rotateZ(" + (dr * e * 4).toFixed(2) + "deg) scale(" + (1 + e * 0.05).toFixed(3) + ")";
-          op = e >= 0.999 ? 0 : 1;
+          op = isFine ? (e >= 0.999 ? 0 : 1) : 1 - e;   // スマホは重い溶かし加工の代わりにフェード
         }
         card.style.transform = tr;
         card.style.opacity = op.toFixed(3);
         card.style.setProperty("--dim", (1 - br).toFixed(3));   // 奥の札は黒い膜で暗く(フィルターより軽い)
         var fl = "";
-        if (d < 0 && d > -1) {
+        if (isFine && d < 0 && d > -1) {
           var ee = -d, f = steam[i];
           f.disp.setAttribute("scale", (ee * 60).toFixed(1));
           f.alpha.setAttribute("intercept", (0.5 - 9 * (-0.15 + ee * 1.1)).toFixed(3));
@@ -655,7 +658,7 @@
       if (!inView(sec)) return;
       var p = progressOf(sec);
       var target = clamp((p - P0) / (P1 - P0), 0, 1) * (n - 1);
-      cur = lerp(cur, target, 0.05); // ホイールで一気に回しても、札はゆっくり追う
+      cur = lerp(cur, target, isFine ? 0.05 : 0.14); // ホイールは一気に回しても札がゆっくり追う。指の操作はそのまま追う
       if (Math.abs(cur - target) < 0.001) cur = target;
       setFront(clamp(Math.round(cur), 0, n - 1));
       layout();
@@ -670,7 +673,7 @@
       cards.forEach(function (card, i) {
         var e = clamp(cur - i, 0, 1), de = e - lastE[i];
         lastE[i] = e;
-        if (de > 0.002 && e < 1) layer.burst(card.getBoundingClientRect(), Math.min(6, Math.ceil(de * 70)), 0.3 + e * 0.7);
+        if (de > 0.002 && e < 1) layer.burst(card.getBoundingClientRect(), Math.min(isFine ? 6 : 3, Math.ceil(de * (isFine ? 70 : 35))), 0.3 + e * 0.7);
       });
       layer.tick([{ x: fc.left + fc.width * 0.5, y: fc.top + fc.height * 0.4, spread: fc.width * 0.1, rate: 0.35, a: 0.6 }]);
     }
@@ -694,7 +697,7 @@
   /* ヘッダー: スクロールで背景、夜のセクションでは色を反転 */
   function initHeader() {
     var header = document.querySelector(".site-header");
-    var nights = document.querySelectorAll(".menu, .cook");
+    var nights = document.querySelectorAll(".menu, .cook, .site-footer");
     function update() {
       header.classList.toggle("is-scrolled", window.scrollY > 40);
       var on = false;
@@ -798,7 +801,7 @@
       frame++;
       if (frame % 8 === 0 && moved) {
         var el = document.elementFromPoint(mx, my);
-        dark = !!(el && el.closest(".cook, .menu, .contrast__item--after, .site-header.is-night"));
+        dark = !!(el && el.closest(".cook, .menu, .site-footer, .contrast__item--after, .site-header.is-night"));
         wrap.classList.toggle("is-dark", dark);
       }
       // 止まっていても、粒の上から細い一筋
