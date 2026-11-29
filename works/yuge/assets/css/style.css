@@ -406,6 +406,7 @@ h1, h2, h3 { font-weight: 400; line-height: 1.5; }
 }
 .menu__nav button:hover { background: var(--c-okoge); color: var(--c-night); border-color: var(--c-okoge); }
 @media (max-width: 900px) {
+  .menu { height: 760svh; }
   .menu__sticky { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto auto; padding-top: 80px; text-align: center; }
   .menu__note { grid-column: 1; grid-row: 2; font-size: 12px; }
   .menu__stage { grid-row: 3; }

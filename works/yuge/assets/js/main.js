@@ -572,7 +572,11 @@
 
     // 横ドラッグでもめくれる(縦はふつうのスクロール)
     var drag = null;
-    stage.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y0: window.scrollY }; stage.setPointerCapture(e.pointerId); });
+    // ドラッグでめくるのはマウスだけ。指は普通のスクロールに任せる(取り合いになって固まるため)
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;
+      drag = { x: e.clientX, y0: window.scrollY }; stage.setPointerCapture(e.pointerId);
+    });
     stage.addEventListener("pointermove", function (e) {
       if (!drag) return;
       var per = (sec.offsetHeight - vh) * (P1 - P0) / (n - 1);
