@@ -32,3 +32,9 @@
 - カード画像 `assets/mtmwork-assets/yuge-wide.jpg`（1440x900@2x）。WEB_PRESETS を4枚用（7:5／5:7の交互）に変更。件数表示を 04 Works に更新。
 - 同日追記: ゆげをWeb/LPの先頭へ移動し、詳細の番号をWEB / LP 01〜04に振り直し。見出し下の余白を広げ、視差で動くカードが見出しに触れないよう修正。
 - 同日追記（公開方法）: GitHubアカウント mutsumilabjp-eng に「フラグ」が立ち第三者アプリを承認できない状態になり、Cloudflare Workers Builds が push を受け取らなくなった。`CLOUDFLARE_ACCOUNT_ID=b62fc180be851a8c09da4f18565587f2 npx wrangler@4 deploy --name mtmwork --assets . --compatibility-date 2026-11-23` でローカルから直接公開（除外は `.assetsignore`）。本番 Version af6217c2。フラグ解除まではこの方法で公開する。
+
+## 2026-11-30 ショート11作目「分岐の星図｜決断」を追加
+
+- トップのショート欄に追加（全20作品・Shorts 11）。動画 `assets/mtmwork-assets/star-map-illusion.mp4`（720×1280・21秒・-14 LUFS）とポスター。掲載用に字幕を中央配置した版。
+- 元データ：`占い/chikage_bunkiten/video`（Composition `K2-021-ketsudan-pf`）。
+- 公開は wrangler でローカルから直接（GitHubフラグ解除まで）。

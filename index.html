@@ -1249,8 +1249,8 @@ body.modal-open .to-top-fab{
   <div class="gallery-top">
     <div class="shell filter-wrap">
       <div class="filter-serif-row" role="group" aria-label="カテゴリ絞り込み">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All<sup>19</sup></button>
-        <button class="filter-btn" type="button" data-filter="short" aria-pressed="false">Shorts<sup>10</sup></button>
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All<sup>20</sup></button>
+        <button class="filter-btn" type="button" data-filter="short" aria-pressed="false">Shorts<sup>11</sup></button>
         <button class="filter-btn" type="button" data-filter="film" aria-pressed="false">Film<sup>01</sup></button>
         <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web<sup>03</sup></button>
         <button class="filter-btn" type="button" data-filter="graphic" aria-pressed="false">Graphic<sup>05</sup></button>
@@ -1258,12 +1258,12 @@ body.modal-open .to-top-fab{
     </div>
   </div>
 
-  <!-- ===== 01. SHORTS DYNAMIC VISUAL GALLERY (10 WORKS) ===== -->
+  <!-- ===== 01. SHORTS DYNAMIC VISUAL GALLERY (11 WORKS) ===== -->
   <section class="gallery-band" id="works-shorts" data-band="short" aria-labelledby="head-shorts">
     <div class="shell">
       <div class="band-head">
         <h2 id="head-shorts" data-kinetic>Shorts</h2>
-        <span>10 Works — Hover for Fullscreen / Click to Play</span>
+        <span>11 Works — Hover for Fullscreen / Click to Play</span>
       </div>
 
       <div class="shorts-stage" id="shorts-stage">
@@ -1384,6 +1384,18 @@ body.modal-open .to-top-fab{
           <div class="short-card-meta">
             <div class="short-card-row"><span class="short-card-title">父の通帳を見た瞬間</span><span class="short-card-num">10</span></div>
             <span class="short-card-genre">相続・物語 / AIナレーション</span>
+          </div>
+        </button>
+
+        <button class="short-card dyn-item" type="button" id="work-short-12" data-modal="short-12" data-bg="assets/mtmwork-assets/star-map-illusion.jpg" data-word="分岐の星図">
+          <div class="short-media">
+            <img src="assets/mtmwork-assets/star-map-illusion.jpg" alt="分岐の星図｜決断" loading="lazy">
+            <video src="assets/mtmwork-assets/star-map-illusion.mp4" muted loop playsinline preload="none"></video>
+            <span class="short-play-badge" aria-hidden="true">▶</span>
+          </div>
+          <div class="short-card-meta">
+            <div class="short-card-row"><span class="short-card-title">分岐の星図｜決断</span><span class="short-card-num">11</span></div>
+            <span class="short-card-genre">占い / 錯視の視覚体験</span>
           </div>
         </button>
       </div>
@@ -1723,6 +1735,18 @@ body.modal-open .to-top-fab{
         '短い尺の中で問題の本質を突きつけ、次の行動や相談へつなげる設計'
       ]
     },
+    'short-12': {
+      type: 'short', kicker: 'SHORT VIDEO 11 / 占い・視覚体験', title: '分岐の星図｜決断',
+      src: 'assets/mtmwork-assets/star-map-illusion.mp4', poster: 'assets/mtmwork-assets/star-map-illusion.jpg',
+      specs: [{ k: 'GENRE', v: '占い・視覚体験' }, { k: 'FORMAT', v: '9:16 / 21s' }, { k: 'STYLE', v: 'Code FX / Illusion' }],
+      desc: '暗がりに灯った星から道が枝分かれして、一つの星図の球になる。右回りに見えるか、左回りに見えるか。「もう答えは出ているのに動けない」という悩みを、同じ回転が違って見える体験で受け止め、「視点だけ動かしてみる」へつなぐ、声のないショートです。',
+      points: [
+        '球の半分だけを明るくして回し、向きの見え方が入れ替わるきっかけを設計（見え方には個人差があります）',
+        '星図・発光・動く光の道は、画像素材や動画生成を使わずコードで描画',
+        '0秒の枝分かれ、11秒の発光、結びで現れる金の道を、字幕の切り替わりに合わせて配置'
+      ],
+      note: '自主制作の作例です。掲載用に字幕を画面中央へ配置しています。'
+    },
     'film-72': {
       type: 'film', kicker: 'YOUTUBE LONG FILM / 13:27', title: '72歳の恋｜好き。でも、一緒には暮らしたくない',
       src: 'assets/mtmwork-assets/akari-72-love.mp4', poster: 'assets/mtmwork-assets/akari-72-cover.jpg',
@@ -1847,19 +1871,19 @@ body.modal-open .to-top-fab{
       { span: 5, offset: 0, speed: 0.04 }, { span: 3, offset: 96, speed: -0.05 }, { span: 4, offset: 36, speed: 0.03 },
       { span: 3, offset: 48, speed: -0.04 }, { span: 5, offset: 0, speed: 0.05 }, { span: 4, offset: 84, speed: -0.03 },
       { span: 4, offset: 18, speed: 0.04 }, { span: 4, offset: 90, speed: -0.05 }, { span: 4, offset: 0, speed: 0.03 },
-      { span: 5, offset: 24, speed: 0.04 }
+      { span: 4, offset: 24, speed: 0.04 }, { span: 4, offset: 70, speed: -0.04 }
     ],
     [
       { span: 4, offset: 44, speed: -0.04 }, { span: 5, offset: 0, speed: 0.05 }, { span: 3, offset: 110, speed: -0.05 },
       { span: 4, offset: 0, speed: 0.03 }, { span: 4, offset: 72, speed: -0.04 }, { span: 4, offset: 20, speed: 0.05 },
       { span: 5, offset: 34, speed: -0.03 }, { span: 3, offset: 96, speed: 0.05 }, { span: 4, offset: 0, speed: -0.04 },
-      { span: 4, offset: 40, speed: 0.04 }
+      { span: 4, offset: 40, speed: 0.04 }, { span: 4, offset: 0, speed: -0.03 }
     ],
     [
       { span: 3, offset: 82, speed: -0.05 }, { span: 4, offset: 0, speed: 0.04 }, { span: 5, offset: 36, speed: -0.03 },
       { span: 5, offset: 0, speed: 0.05 }, { span: 3, offset: 100, speed: -0.05 }, { span: 4, offset: 28, speed: 0.03 },
       { span: 4, offset: 54, speed: -0.04 }, { span: 5, offset: 0, speed: 0.04 }, { span: 3, offset: 88, speed: -0.05 },
-      { span: 5, offset: 16, speed: 0.04 }
+      { span: 4, offset: 16, speed: 0.04 }, { span: 4, offset: 74, speed: -0.04 }
     ]
   ];
   const WEB_PRESETS = [
