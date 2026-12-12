@@ -2,3 +2,6 @@
 .DS_Store
 **/.DS_Store
 .assetsignore
+.wrangler
+STATE.md
+README.md

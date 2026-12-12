@@ -38,3 +38,15 @@
 - トップのショート欄に追加（全20作品・Shorts 11）。動画 `assets/mtmwork-assets/star-map-illusion.mp4`（720×1280・21秒・-14 LUFS）とポスター。掲載用に字幕を中央配置した版。
 - 元データ：`占い/chikage_bunkiten/video`（Composition `K2-021-ketsudan-pf`）。
 - 公開は wrangler でローカルから直接（GitHubフラグ解除まで）。
+
+## 2026-11-30 あかりショートのアンカー
+
+- 「雷が落ちたカード」のカードIDを `short-akari` に変更。`https://mtmwork.app1008.workers.dev/#short-akari` から該当ショートへ移動できるようにした。
+
+## 2026-12-12 長編2本目「父の通帳と、三つの問い」を追加
+
+- YouTube Film 欄の2本目に佐伯の長尺01（23分45秒、https://youtu.be/R3ZgiYVfUOA ）を追加。`#film-saeki` で直接移動できる。
+- Cloudflareの静的ファイルは1つ25MBまでなので、動画は置かずYouTubeを埋め込む方式。`WORKS` に `youtube: '<動画ID>'` を書くと、再生を押した時だけ埋め込みを読み込む。
+- 画像は `saeki-long-tsucho-scene.jpg`（一覧用、文字なし）と `saeki-long-tsucho-thumb.jpg`（詳細のサムネ）。
+- 件数表示を実数に修正（全22・Film 02・Web 04。Webは4作品あるのに03のままだった）。
+- 公開は wrangler でローカルから直接。GitHubへは未push（`works/yuge/` の未コミット変更は本番に反映済みなので、pushの前にコミットが要る）。

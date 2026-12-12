@@ -581,6 +581,7 @@ body.is-hovering-work .dyn-item.is-hovered{
   background:#09090b;
   overflow:hidden;
 }
+.film-frame-outer--next{margin-top:clamp(14px,2vw,28px)}
 .film-poster-btn{
   position:relative;
   appearance:none;
@@ -636,6 +637,9 @@ body.is-hovering-work .dyn-item.is-hovered{
   text-transform:uppercase;
   color:rgba(255,255,255,.86);
 }
+.film-overlay-text{display:grid;gap:10px}
+.film-overlay-text strong{font:500 clamp(25px,3.6vw,50px)/1.25 var(--jp-serif);letter-spacing:.04em;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.film-frame-outer--next .film-overlay{background:linear-gradient(180deg,rgba(9,9,11,0) 35%,rgba(9,9,11,.78) 100%)}
 .film-play-pill{
   flex-shrink:0;
   padding:12px 24px;
@@ -925,6 +929,7 @@ body.is-hovering-work .dyn-item.is-hovered{
   box-shadow:0 24px 60px rgba(14,14,15,.16);
   overflow:hidden;
 }
+.modal-stage-16x9 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#09090b}
 .modal-stage-16x9 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#09090b}
 .modal-stage-img{width:100%;background:var(--surface);border:1px solid var(--modal-rule);box-shadow:0 20px 50px rgba(14,14,15,.1)}
 .modal-stage-img img{width:100%;height:auto;max-height:74vh;object-fit:contain;margin:0 auto}
@@ -1033,6 +1038,7 @@ body.is-hovering-work .dyn-item.is-hovered{
 .script-intro{margin:0 0 20px;padding:16px 18px;background:rgba(14,14,15,.04);border:1px solid var(--modal-rule);font-size:13px;line-height:1.85;color:var(--modal-ink)}
 .script-intro p{margin:0 0 8px}
 .script-intro p:last-child{margin-bottom:0}
+.script-thumb{display:block;width:100%;max-width:560px;height:auto;margin:10px 0 26px}
 .alt-metadata{font-size:11px;color:var(--modal-muted);letter-spacing:.06em}
 .long-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
 .long-script-chapter{border-top:1px solid var(--modal-rule);padding:16px 0 20px}
@@ -1195,6 +1201,7 @@ body.modal-open .to-top-fab{
   .graphic-strip:hover,.graphic-strip:focus-visible{height:240px}
   .graphic-strip-tag{display:none}
   .film-overlay{flex-direction:column;align-items:flex-start}
+  .film-frame-outer--next .film-overlay{justify-content:flex-end}
   .itk-preview-copy{padding:5%;gap:5px}
   .itk-preview-desc{display:none}
   .ambient-word{display:none}
@@ -1249,10 +1256,10 @@ body.modal-open .to-top-fab{
   <div class="gallery-top">
     <div class="shell filter-wrap">
       <div class="filter-serif-row" role="group" aria-label="カテゴリ絞り込み">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All<sup>20</sup></button>
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All<sup>22</sup></button>
         <button class="filter-btn" type="button" data-filter="short" aria-pressed="false">Shorts<sup>11</sup></button>
-        <button class="filter-btn" type="button" data-filter="film" aria-pressed="false">Film<sup>01</sup></button>
-        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web<sup>03</sup></button>
+        <button class="filter-btn" type="button" data-filter="film" aria-pressed="false">Film<sup>02</sup></button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web<sup>04</sup></button>
         <button class="filter-btn" type="button" data-filter="graphic" aria-pressed="false">Graphic<sup>05</sup></button>
       </div>
     </div>
@@ -1363,7 +1370,7 @@ body.modal-open .to-top-fab{
           </div>
         </button>
 
-        <button class="short-card dyn-item" type="button" id="work-short-10" data-modal="short-10" data-bg="assets/mtmwork-assets/img-5.jpg" data-word="雷が落ちたカード">
+        <button class="short-card dyn-item" type="button" id="short-akari" data-modal="short-10" data-bg="assets/mtmwork-assets/img-5.jpg" data-word="雷が落ちたカード">
           <div class="short-media">
             <img src="assets/mtmwork-assets/img-5.jpg" alt="雷が落ちたカード" loading="lazy">
             <video src="assets/mtmwork-assets/short-2.mp4" muted loop playsinline preload="none"></video>
@@ -1402,12 +1409,12 @@ body.modal-open .to-top-fab{
     </div>
   </section>
 
-  <!-- ===== 02. YOUTUBE LONG FILM (1 WORK - FULL-BLEED) ===== -->
+  <!-- ===== 02. YOUTUBE LONG FILM (2 WORKS - FULL-BLEED) ===== -->
   <section class="gallery-band" id="works-plots" data-band="film" aria-labelledby="head-film">
     <div class="shell">
       <div class="band-head">
         <h2 id="head-film" data-kinetic>YouTube Film</h2>
-        <span>13:27 — Full Story &amp; 10-Chapter Script</span>
+        <span>02 Works — Story &amp; Script</span>
       </div>
     </div>
 
@@ -1417,6 +1424,16 @@ body.modal-open .to-top-fab{
         <div class="film-overlay">
           <span class="film-overlay-sub">YouTube Long Film — 13:27</span>
           <span class="film-play-pill">▶ Watch &amp; Script</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="film-frame-outer film-frame-outer--next">
+      <button class="film-poster-btn dyn-item" type="button" id="film-saeki" data-modal="film-tsucho" data-bg="assets/mtmwork-assets/saeki-long-tsucho-scene.jpg" data-word="YOUTUBE FILM" aria-label="父の通帳と三つの問いを再生・構成を見る">
+        <img src="assets/mtmwork-assets/saeki-long-tsucho-scene.jpg" alt="夕方の仏間の座卓に置かれた、茶封筒と古い通帳" loading="lazy">
+        <div class="film-overlay">
+          <span class="film-overlay-text"><strong>父の通帳と、三つの問い</strong><span class="film-overlay-sub">YouTube Long Film — 23:45</span></span>
+          <span class="film-play-pill">▶ Watch &amp; Structure</span>
         </div>
       </button>
     </div>
@@ -1615,6 +1632,33 @@ body.modal-open .to-top-fab{
   </details>
 </template>
 
+<template id="tpl-film-tsucho-structure">
+  <details class="script-drawer" id="saeki-film-structure">
+    <summary>構成と冒頭の台本｜最後まで見てもらう工夫を見る <span class="plus" aria-hidden="true">+</span></summary>
+    <div class="script-drawer-body">
+      <div class="script-intro">
+        <p class="modal-label">最後まで見てもらう工夫</p>
+        <p>① 冒頭で「三つとも、この動画の終わりまでに答える」と約束。制度では片づかない四つ目の問い「最初に黙ったのは誰か」も置き、答えは最後の章まで残しています。</p>
+        <p>② 前半でさりげなく映した電気の検針票を、後半で回収。三冊の通帳のどれでもない、四つ目の銀行が見つかる手がかりになります。</p>
+        <p>③ 静かな物語と、テンポの速い掛け合い・図解を交互に置き、長い説明が続かないようにしています。</p>
+        <p class="alt-metadata">横型／23分45秒／7章構成</p>
+        <p class="alt-metadata">企画・台本・図解と字幕の演出・編集・サムネイル・連動記事まで制作</p>
+      </div>
+      <p class="modal-label">サムネイル</p>
+      <img class="script-thumb" src="assets/mtmwork-assets/saeki-long-tsucho-thumb.jpg" alt="サムネイル「親が亡くなって、最初の二週間 その口座、まだ下ろさないで」" loading="lazy">
+      <div class="long-chapters">
+        <div class="long-script-chapter"><h4>0:00｜昔の常識と、いまの現実</h4><div class="long-script-voice"><p><strong>1995年</strong></p><p>「葬式代くらい、おじいちゃんの口座から下ろせばいいでしょ」</p><p><strong>2026年</strong></p><p>「今、それを黙ってやると、あとで困ることがある」</p><p><strong>語り</strong></p><p>この家族は、父が亡くなって二週間で、三つの問いに詰まった。三つとも、この動画の終わりまでに答える。</p></div></div>
+        <div class="long-script-chapter"><h4>0:57｜通帳が見つかってからの二週間</h4><div class="long-script-voice"><p>長女・長男・次男のやりとりを、電話とメッセージの画面で描く。きつい言葉は一つも出ないまま、問いだけが増えていく。</p></div></div>
+        <div class="long-script-chapter"><h4>8:51｜答え合わせ</h4><div class="long-script-voice"><p>三つの札がそろったところで、物語から解説へ切り替え。答えの一覧が記事にあることを、ここで一度伝える。</p></div></div>
+        <div class="long-script-chapter"><h4>9:10｜問一 口座からお金を出していいのか</h4><div class="long-script-voice"><p>黙って引き出したときに起きることと、遺産分割前の払戻し制度を図で説明。</p></div></div>
+        <div class="long-script-chapter"><h4>12:03｜問二 お金は、どこに、いくつあるのか</h4><div class="long-script-voice"><p>郵便物から届けや契約をたどる。ここで検針票の伏線を回収。</p></div></div>
+        <div class="long-script-chapter"><h4>15:40｜問三 何を、いつまでに</h4><div class="long-script-voice"><p>7日から3年までの六つの期限を、一本の線の上で順に光らせる。</p></div></div>
+        <div class="long-script-chapter"><h4>20:34｜見立て 最初に黙ったのは、誰か</h4><div class="long-script-voice"><p>制度では片づかない四つ目の問いに戻り、家族それぞれが飲み込んだ一言を振り返る。</p></div></div>
+      </div>
+    </div>
+  </details>
+</template>
+
 <script>
 (function(){
   'use strict';
@@ -1758,6 +1802,20 @@ body.modal-open .to-top-fab{
         '企画・全10章の台本執筆・映像・声のトーンまで一貫してディレクション'
       ],
       templateId: 'tpl-film-72-script'
+    },
+    'film-tsucho': {
+      type: 'film', kicker: 'YOUTUBE LONG FILM / 23:45', title: '父の通帳と、三つの問い｜親が亡くなって最初の二週間',
+      youtube: 'R3ZgiYVfUOA', poster: 'assets/mtmwork-assets/saeki-long-tsucho-scene.jpg',
+      specs: [{ k: 'FORMAT', v: '16:9 / 23:45' }, { k: 'STRUCTURE', v: '物語＋答え合わせ' }, { k: 'SCOPE', v: 'Script, Film & Article' }],
+      desc: '葬儀の翌週、長女が引き出しの奥で父の通帳を三冊見つける。兄は「四十九日に」と言い、弟は「それでいい」とうなずき、二週間が過ぎる。家族の物語の中で三つの問いを生み、後半で一つずつ答えていく、相続の解説動画です。',
+      points: [
+        '三つの問いを画面右上の札で示し、答えるたびに「済」へ変えて、23分の現在地が分かる設計',
+        '1995年の常識と2026年の現実を一つの画面で向き合わせ、制度の変化を会話で説明',
+        '期限や計算式は、読み上げに合わせて動く図で表示。動画の続きは、期限の一覧をまとめた記事へ案内'
+      ],
+      note: '自主制作です。登場する家族は創作で、ナレーションと画像にはAIを使っています。',
+      link: { href: 'https://youtu.be/R3ZgiYVfUOA', label: 'YouTubeで見る ↗' },
+      templateId: 'tpl-film-tsucho-structure'
     },
     'web-01': {
       type: 'web', kicker: 'WEB / LP 02', title: '恋愛相談LP',
@@ -2244,7 +2302,20 @@ body.modal-open .to-top-fab{
       }
     }
 
-    if (item.type === 'film') {
+    if (item.type === 'film' && item.youtube) {
+      // 長い作品はYouTubeを埋め込む（再生を押すまで外部へ接続しない）
+      const stage = modalMount.querySelector('.modal-stage-16x9');
+      stage.querySelector('.long-story-start').addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${item.youtube}?autoplay=1&rel=0&playsinline=1`;
+        frame.title = item.title;
+        frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        stage.replaceChildren(frame);
+        frame.focus();
+      });
+    } else if (item.type === 'film') {
       const player = modalMount.querySelector('.long-story-video');
       const start = modalMount.querySelector('.long-story-start');
       const status = modalMount.querySelector('.long-story-status');
