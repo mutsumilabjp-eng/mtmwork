@@ -46,7 +46,8 @@
 ## 2026-12-12 長編2本目「父の通帳と、三つの問い」を追加
 
 - YouTube Film 欄の2本目に佐伯の長尺01（23分45秒、https://youtu.be/R3ZgiYVfUOA ）を追加。`#film-saeki` で直接移動できる。
-- Cloudflareの静的ファイルは1つ25MBまでなので、動画は置かずYouTubeを埋め込む方式。`WORKS` に `youtube: '<動画ID>'` を書くと、再生を押した時だけ埋め込みを読み込む。
+- 本人指示でYouTubeには繋がない（埋め込み・リンクとも無し）。1ファイル25MBの上限があるため、720pを6秒ごとに区切ったHLS（`assets/mtmwork-assets/saeki-long-tsucho/`、約131MB）をサイトに置いて再生。`WORKS` に `hls: '<m3u8のパス>'` を書くと、再生を押した時だけ `assets/vendor/hls.light.min.js`（hls.js 1.7.5）を読み込む。
+- 長編2本の画像はすき間なく縦につなげる（本人指示）。
 - 画像は `saeki-long-tsucho-scene.jpg`（一覧用、文字なし）と `saeki-long-tsucho-thumb.jpg`（詳細のサムネ）。
 - 件数表示を実数に修正（全22・Film 02・Web 04。Webは4作品あるのに03のままだった）。
 - 公開は wrangler でローカルから直接。GitHubへは未push（`works/yuge/` の未コミット変更は本番に反映済みなので、pushの前にコミットが要る）。
