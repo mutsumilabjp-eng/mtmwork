@@ -50,4 +50,11 @@
 - 長編2本の画像はすき間なく縦につなげる（本人指示）。
 - 画像は `saeki-long-tsucho-scene.jpg`（一覧用、文字なし）と `saeki-long-tsucho-thumb.jpg`（詳細のサムネ）。
 - 件数表示を実数に修正（全22・Film 02・Web 04。Webは4作品あるのに03のままだった）。
-- 公開は wrangler でローカルから直接。GitHubへは未push（`works/yuge/` の未コミット変更は本番に反映済みなので、pushの前にコミットが要る）。
+- 公開は wrangler でローカルから直接。GitHubへも同日push済み。
+
+## 2026-12-12 ショート12作目「1 TAXI OR 7 TRAINS?｜東京の値段当て」を追加
+
+- トップのショート欄に追加（全23作品・Shorts 12）。直接リンクは `#work-short-13`（内部IDは `short-13`、表示番号は12）。一覧の題名はスマホで切れるため「東京の値段当て」。
+- 動画 `assets/mtmwork-assets/tokyo-price-taxi.mp4`（720×1280・25.7秒・7.4MB）と `.jpg`。元データ：`~/AI_WorkSpace/japan-price-guess/shorts/002_taxi/`。
+- SHORT_PRESETS の3案に12枚目の配置を追加。
+- 公開は wrangler でローカルから直接（Version 09770d60）。本番のPC・スマホ幅で再生を確認。同日、長編2本目の説明文の修正と `works/yuge/` の変更も含めてGitHubへpush済み。
