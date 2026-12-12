@@ -200,7 +200,7 @@
       var svg = svgEl("svg", { class: "wave__svg", preserveAspectRatio: "none", "aria-hidden": "true" });
       var defs = svgEl("defs", {}, svg);
       var fid = "wave-rough-" + n;
-      var f = svgEl("filter", { id: fid, x: "-2%", y: "-40%", width: "104%", height: "180%" }, defs);
+      var f = svgEl("filter", { id: fid, x: "-2%", y: "-40%", width: "104%", height: "180%", "color-interpolation-filters": "sRGB" }, defs);
       svgEl("feImage", { href: NOISE, preserveAspectRatio: "none", x: "0", y: "0", width: "180", height: "180", result: "t0" }, f);
       svgEl("feTile", { in: "t0", result: "t" }, f);
       svgEl("feDisplacementMap", { in: "SourceGraphic", in2: "t", scale: "16", xChannelSelector: "R", yChannelSelector: "G" }, f);
@@ -555,16 +555,52 @@
     var cur = 0, front = -1;
     var P0 = 0.04, P1 = 0.92;
 
+    var scrollAnim = 0;
+    function stopScrollAnim() {
+      if (scrollAnim) { cancelAnimationFrame(scrollAnim); scrollAnim = 0; }
+    }
+    ["wheel", "touchstart", "pointerdown"].forEach(function (ev) {
+      window.addEventListener(ev, stopScrollAnim, { passive: true });
+    });
+    window.addEventListener("keydown", function (e) {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].indexOf(e.key) !== -1) stopScrollAnim();
+    }, { passive: true });
+    function floatScrollTo(targetY, duration) {
+      stopScrollAnim();
+      var startY = window.scrollY;
+      var diff = targetY - startY;
+      if (Math.abs(diff) < 2) return;
+      var startTime = performance.now();
+      function step(now) {
+        var t = clamp((now - startTime) / duration, 0, 1);
+        // ふわっと始まり、ゆっくり着地するイージング
+        var ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        window.scrollTo({ top: startY + diff * ease, behavior: "instant" });
+        if (t < 1) scrollAnim = requestAnimationFrame(step);
+        else scrollAnim = 0;
+      }
+      scrollAnim = requestAnimationFrame(step);
+    }
+
     function scrollForIndex(i) {
       var top = sec.getBoundingClientRect().top + window.scrollY;
       var range = sec.offsetHeight - vh;
       return top + range * (P0 + (i / (n - 1)) * (P1 - P0)) + 2;
     }
+    var nextBtn = document.querySelector("[data-deck-next]");
     function go(i) {
+      if (i >= n) {
+        var nextSec = document.getElementById("seats");
+        var targetY = nextSec
+          ? nextSec.getBoundingClientRect().top + window.scrollY
+          : sec.getBoundingClientRect().top + window.scrollY + sec.offsetHeight;
+        floatScrollTo(targetY, 1000);
+        return;
+      }
       window.scrollTo({ top: scrollForIndex(clamp(i, 0, n - 1)), behavior: "smooth" });
     }
     document.querySelector("[data-deck-prev]").addEventListener("click", function () { go(front - 1); });
-    document.querySelector("[data-deck-next]").addEventListener("click", function () { go(front + 1); });
+    nextBtn.addEventListener("click", function () { go(front + 1); });
     stage.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight") { e.preventDefault(); go(front + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); go(front - 1); }
@@ -603,6 +639,7 @@
       void cap.offsetWidth; // アニメーションを最初から
       cap.classList.add("is-writing");
       cards.forEach(function (card, k) { card.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+      nextBtn.setAttribute("aria-label", i === n - 1 ? "次のセクションへ" : "次の献立");
     }
 
     // 札ごとに違うノイズで溶かす(湯気のランダムさ)
