@@ -58,3 +58,10 @@
 - 動画 `assets/mtmwork-assets/tokyo-price-taxi.mp4`（720×1280・25.7秒・7.4MB）と `.jpg`。元データ：`~/AI_WorkSpace/japan-price-guess/shorts/002_taxi/`。
 - SHORT_PRESETS の3案に12枚目の配置を追加。
 - 公開は wrangler でローカルから直接（Version 09770d60）。本番のPC・スマホ幅で再生を確認。同日、長編2本目の説明文の修正と `works/yuge/` の変更も含めてGitHubへpush済み。
+
+## 2026-12-14 ショート06を「すり込む美容液」に差し替え
+
+- トップのショート06を、るりの「シャンプー3本目」から「すり込む美容液」（33秒）へ差し替え（本人の指示）。カード・説明・8パートの台本解説も新しい台本に合わせた。
+- 動画 `assets/mtmwork-assets/ruri-serum.mp4`（720×1280・8.2MB・-14 LUFS）とポスター `ruri-serum.jpg`。元データは `ruri_完成/2026-12-14_ruri_すり込む美容液_v1.mp4`。
+- `application/index.html` は「シャンプー3本目」の解説ページなので変更していない。`short-3.mp4`・`img-6.jpg` はそこで使うので消さない。
+- 本人のOK後、wrangler でローカルから直接公開（Version 4093da80）。
