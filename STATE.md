@@ -65,3 +65,12 @@
 - 動画 `assets/mtmwork-assets/ruri-serum.mp4`（720×1280・8.2MB・-14 LUFS）とポスター `ruri-serum.jpg`。元データは `ruri_完成/2026-12-14_ruri_すり込む美容液_v1.mp4`。
 - `application/index.html` は「シャンプー3本目」の解説ページなので変更していない。`short-3.mp4`・`img-6.jpg` はそこで使うので消さない。
 - 本人のOK後、wrangler でローカルから直接公開（Version 4093da80）。
+
+## 2026-12-14 ショート10を「夫が弟たちに遺したのは妻だった」に差し替え
+
+- トップのショート10（内部ID `short-11`）を、佐伯の「父の通帳を見た瞬間」から差し替え（本人の指示）。一覧の題名は、スマホで切れないよう「遺したのは妻だった」。
+- 動画 `assets/mtmwork-assets/saeki-tsuma.mp4`（720×1280・38秒・6.5MB）と `.jpg`。元データは Drive「佐伯6秒動画/saeki_drama_iikake_v5.mp4」。
+- 台本全文と8場面の解説を追加。`#works-scenario-script` で動画と台本が直接開く。ショートシナリオ系の応募はここへ案内する（Notion 04・Drive `07_writing_rules.md` に反映ずみ）。
+- スマホで台本の直リンクを開くと位置がずれる不具合を修正（`#works-short-scripts` も同じ）。
+- 旧動画 `saeki-tsucho.mp4`・`.jpg` は、どのページからも使っていない。
+- 本人の指示で wrangler から直接公開（Version 18910a12）。同日GitHubへもpush。
